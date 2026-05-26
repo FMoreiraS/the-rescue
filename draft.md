@@ -24,6 +24,9 @@ through some roofs, defeating dozens of soldiers, then finds Zyron at the top
 of the fortress. They battled brutally, and Leon won. Finally, Leon was able to
 rescue Lily, that was chained in a dark room, and then they returned home.
 
+> Short pixel art animations, before and after the gameplay, would be good to
+> give more immersion in the story.
+
 ## Gameplay
 ### Controls
 I thought to move the character with:
