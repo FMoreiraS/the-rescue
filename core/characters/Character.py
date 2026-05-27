@@ -10,6 +10,7 @@ class Character(ABC):
         self.rect = self.image.get_rect()
         self.hp = hp
         self.speed = speed
+        self.rect.topleft = (x, y)
         self.position = pygame.Vector2(x, y)
 
     def move(self):
