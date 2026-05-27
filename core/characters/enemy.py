@@ -1,4 +1,4 @@
-import Character
+import character
 
 class Enemy(Character):
 
