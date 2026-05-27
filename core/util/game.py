@@ -1,5 +1,5 @@
-import pygame, Menu
-from core.util import Constants as consts
+import pygame, menu
+from core.util import constants as consts
 
 
 class Game:

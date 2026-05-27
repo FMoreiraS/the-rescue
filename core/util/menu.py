@@ -2,7 +2,7 @@ import pygame.image
 from pygame import Surface, Rect
 from pygame.font import Font
 
-from core.util.Constants import WIN_WIDTH, RED, WHITE  #, MENU_OPTION
+from core.util.constants import WIN_WIDTH, RED, WHITE  #, MENU_OPTION
 
 
 class Menu:

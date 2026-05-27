@@ -1,5 +1,5 @@
 import pygame
-from core.util import Constants as consts
+from core.util import constants as consts
 from core.characters import character
 
 
