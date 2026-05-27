@@ -1,1 +1,4 @@
 .venv
+*.toml
+uv*
+.python-version
