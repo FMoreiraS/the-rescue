@@ -1,0 +1,19 @@
+import pygame
+
+WIN_WIDTH = 1080
+WIN_HEIGHT = 720
+
+# COLORS
+BLUE = (0, 0, 255)
+GREEN = (0, 255, 0)
+RED = (255, 0, 0)
+RED = (255, 0, 0)
+WHITE = (255, 255, 255)
+
+# PLAYER KEYBINDINGS
+PLAYER_KEY_UP = pygame.K_w
+PLAYER_KEY_DOWN = pygame.K_s
+PLAYER_KEY_LEFT = pygame.K_a
+PLAYER_KEY_RIGHT = pygame.K_d
+# PLAYER_KEY_ATTACK = pygame.mouse.get_pressed(3)[0]
+# PLAYER_KEY_DEFENSE = pygame.mouse.get_pressed(3)[1]
