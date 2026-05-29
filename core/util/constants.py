@@ -2,12 +2,12 @@ import pygame
 
 # File to group all the needed constants
 
-# WIN_WIDTH = 1080
-# WIN_HEIGHT = 720
-WIN_SIZE = [600, 600]
-WIN_REAL_WIDTH = WIN_SIZE[0] - 12
-WIN_REAL_HEIGHT = WIN_SIZE[1] - 12
-SCREEN = pygame.display.set_mode(WIN_SIZE)
+WIN_WIDTH = 600
+WIN_HEIGHT = 600
+# WIN_SIZE = [600, 600]
+WIN_REAL_WIDTH = WIN_WIDTH - 12
+WIN_REAL_HEIGHT = WIN_HEIGHT - 12
+SCREEN = pygame.display.set_mode(WIN_WIDTH, WIN_HEIGHT)
 
 CLOCK = pygame.time.Clock()
 
@@ -30,4 +30,7 @@ PLAYER_HP = 5
 PLAYER_SPEED = 20
 PLAYER_ATK_DAMAGE = 50
 PLAYER_ATK_DURATION = 0.15 # 0.15 seconds
-# PLAYER_ATK_SPEED = 10
+ATK_WIDTH = 10
+ATK_HEIGHT = 10
+DEF_WIDTH = 12
+DEF_HEIGHT = 12
