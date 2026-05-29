@@ -1,6 +1,7 @@
 import pygame
 from core.util import constants as consts
 from core.characters.player import Player
+from core.util.level import Level
 
 
 class Game:
@@ -17,6 +18,9 @@ class Game:
 
         # Define player as global in the game
         self.player = Player(self.win_size[0]/2, self.win_size[1]/2)
+
+        self.current_level_index = 1
+        self.level = Level(self.current_level_index)
 
     def run(self):
 
@@ -52,6 +56,17 @@ class Game:
 
     def _update(self, delta_time):
         self.player.update(delta_time)
+        self.level.update(self.player, delta_time)
+
+        total_levels = 3
+        if len(self.level.active_enemies) == 0:
+            if self.current_level_index < total_levels:
+                self.current_level_index += 1
+                self.level = Level(self.current_level_index)
+                print(f"Roof {self.current_level_index} finished! Advancing to the next level...")
+            else:
+                print("Victory! Zyron is defeated and you can rescue Lily.")
+
 
     # Function to put all the images on the screen
     def _render(self):
