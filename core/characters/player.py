@@ -1,9 +1,9 @@
 import pygame
 from core.util import constants as consts
-from core.characters import character
+from core.characters.character import Character
 
 
-class Player(character):
+class Player(Character):
     def __init__(self, x, y):
         super().__init__(x, y, 10, 30, consts.PLAYER_HP, consts.PLAYER_SPEED)
         self.image.fill("red")
