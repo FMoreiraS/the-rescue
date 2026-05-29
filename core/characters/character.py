@@ -5,7 +5,7 @@ import pygame
 
 class Character(ABC):
 
-    def __init__(self, hp, speed, x, y, width, height):
+    def __init__(self, x, y, width, height, hp, speed):
         self.image = pygame.Surface(width, height)
         self.rect = self.image.get_rect()
         self.hp = hp

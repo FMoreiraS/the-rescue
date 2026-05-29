@@ -3,9 +3,9 @@ from core.util import constants as consts
 from core.characters import character
 
 
-class Player(Character):
+class Player(character):
     def __init__(self, x, y):
-        super().__init__(x, y, hp=consts.PLAYER_HP, speed=consts.PLAYER_SPEED, width=10, height=30,)
+        super().__init__(x, y, 10, 30, consts.PLAYER_HP, consts.PLAYER_SPEED)
         self.image.fill("red")
         # Combat variables
         self.atk_damage = consts.PLAYER_ATK_DAMAGE
