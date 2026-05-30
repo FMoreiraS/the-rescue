@@ -35,7 +35,7 @@ class Game:
             mouse_click = pygame.mouse.get_pressed(3)
             mouse_pos = pygame.mouse.get_pos()
 
-            self.player.handle_events(keys, mouse_click, mouse_pos)
+            self.player.handle_inputs(keys, mouse_click, mouse_pos, delta_time)
 
             self._update(delta_time)
             self._render()
