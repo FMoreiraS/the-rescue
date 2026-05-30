@@ -55,7 +55,7 @@ class Player(Character):
             self.atk_direction = aim.normalize()
 
         if mouse_click[2] and self.atk_duration <= 0:
-            is_defending = True
+            self.is_defending = True
             print("right click")
             self.def_direction = aim.normalize()
 
