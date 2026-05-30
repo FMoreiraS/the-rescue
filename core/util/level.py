@@ -1,5 +1,4 @@
 import pygame
-import pygame.examples.go_over_there
 
 from core.characters.enemy import Enemy
 
@@ -12,37 +11,78 @@ class Level:
         # Pygame allows grouping sprites. This makes easier to define 2 groups
         # of characters to render: active enemies and defeated enemies. The last
         # ones should help to create a "dark" ambience.
-        self.active_enemies = pygame.sprite.Group()
-        self.defeated_enemies = pygame.sprite.Group()
+        self.active_enemies: pygame.sprite.Group[Enemy] = pygame.sprite.Group()
+        self.defeated_enemies: pygame.sprite.Group[Enemy] = pygame.sprite.Group()
         self._load_level_data()
 
 
     def _load_level_data(self):
         if self.level_number == 1:
-            self.active_enemies.add(Enemy(100, 100, 2, 2))
+            self.active_enemies.add(Enemy(100, 100, 2))
         elif self.level_number == 2:
-            self.active_enemies.add(Enemy(100, 100, 3, 3))
-            self.active_enemies.add(Enemy(100, 100, 3, 3))
+            self.active_enemies.add(Enemy(100, 100, 3))
+            self.active_enemies.add(Enemy(200, 200, 3))
+            self.active_enemies.add(Enemy(300, 300, 3))
+            self.active_enemies.add(Enemy(500, 500, 3))
+            self.active_enemies.add(Enemy(200, 500, 3))
         elif self.level_number == 3:
             # todo: define more about the boss
             pass
 
     def update(self, player, delta_time):
+        player_center = player.get_center()
+
+        # enemy: Enemy
         for enemy in self.active_enemies:
             # Enemies receive information about the player to move properly
             enemy.update(player, delta_time)
 
+            # Render of the player's attack and implementation of its collision with enemies
+            if player.atk_duration > 0:
+                reach = 25
+                atk_position = player_center + (player.atk_direction * reach)
+
+                ATTACK_WIDTH = 10
+                ATTACK_HEIGHT = 10
+                sword_rect = pygame.Rect(
+                    atk_position.x - (ATTACK_WIDTH / 2),
+                    atk_position.y - (ATTACK_HEIGHT / 2),
+                    ATTACK_WIDTH,
+                    ATTACK_HEIGHT
+                )
+
+                if sword_rect.colliderect(enemy.rect):
+                    print("Hit registered!")
+                    enemy.hp -= player.atk_damage
+
+                    enemy.position += player.atk_direction * 15
+                    enemy.rect.topleft = (enemy.position.x, enemy.position.y)
+
+            if enemy.rect.colliderect(player.rect):
+                if player.is_defending:
+                    player_to_enemy_vector = pygame.math.Vector2(
+                        enemy.rect.centerx - player.rect.centerx,
+                        enemy.rect.centery - player.rect.centery
+                    )
+                    if player_to_enemy_vector.length() > 0:
+                        direction_to_enemy = player_to_enemy_vector.normalize()
+                        if player.def_direction.dot(direction_to_enemy) > 0.5:
+                            print("Enemy attack defended!")
+                            enemy.position += direction_to_enemy * 20
+                            enemy.rect.topleft = (enemy.position.x, enemy.position.y)
+                            continue
+
+                player.hp -= 1
+                print(f"Player was hit! Current health: {player.hp}")
+
             if enemy.hp < 0:
                 enemy.die()
-
                 self.active_enemies.remove(enemy)
                 self.defeated_enemies.add(enemy)
 
     def draw(self, screen):
         # Draws first defeated enemies, as part of the scenario
-        for corpse in self.defeated_enemies:
-            corpse.draw(screen)
-
+        self.defeated_enemies.draw(screen)
         # Living enemies are drawn after, overlaying the defeated enemies
-        for corpse in self.defeated_enemies:
-            corpse.draw(screen)
+        self.active_enemies.draw(screen)
+
