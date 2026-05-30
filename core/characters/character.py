@@ -1,5 +1,3 @@
-from abc import ABC
-
 import pygame
 
 
@@ -9,7 +7,7 @@ class Character(pygame.sprite.Sprite):
         # It is needed to call Sprite's initializer when extending this class
         super().__init__()
         # Definition of surface and rectangle for positioning and collisions
-        self.image = pygame.Surface(width, height)
+        self.image = pygame.Surface((width, height))
         self.rect = self.image.get_rect()
         self.rect.topleft = (x, y)
 
