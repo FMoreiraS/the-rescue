@@ -3,7 +3,7 @@ import pygame
 
 class Character(pygame.sprite.Sprite):
 
-    def __init__(self, x, y, width, height, hp, speed):
+    def __init__(self, x, y, width, height, hp):
         # It is needed to call Sprite's initializer when extending this class
         super().__init__()
         # Definition of surface and rectangle for positioning and collisions
@@ -14,7 +14,7 @@ class Character(pygame.sprite.Sprite):
         # Position with Vector2 to better transitions using delta time
         self.position = pygame.Vector2(x, y)
         self.hp = hp
-        self.speed = speed
+        # self.speed = speed
 
     def move(self):
         pass

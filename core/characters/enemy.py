@@ -4,14 +4,14 @@ from core.characters.character import Character
 
 class Enemy(Character):
 
-    def __init__(self, x, y, hp, speed):
-        super().__init__(x, y, 15, 15, hp, speed)
+    def __init__(self, x, y, hp):
+        super().__init__(x, y, 15, 15, hp)
         self.image.fill("darkgreen")
         self.is_alive = True
+        self.speed = 100
 
     def update(self, player, delta_time):
-        if not self.is_alive:
-            return
+        if not self.is_alive: return
 
         player_center = player.get_center()
 
@@ -27,7 +27,7 @@ class Enemy(Character):
             direction = enemy_to_player_vector.normalize()
             self.position += direction * self.speed * delta_time
 
-            self.rect.topleft = self.position
+            self.rect.topleft = (self.position.x, self.position.y)
 
     def die(self):
         self.is_alive = False
