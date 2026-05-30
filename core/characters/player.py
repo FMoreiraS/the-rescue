@@ -5,9 +5,10 @@ from core.characters.character import Character
 
 class Player(Character):
     def __init__(self, x, y):
-        super().__init__(x, y, 10, 30, consts.PLAYER_HP, consts.PLAYER_SPEED)
+        super().__init__(x, y, 10, 30, consts.PLAYER_HP)
         self.image.fill("red")
-        # Combat variables
+        # Character attributes
+        self.speed = consts.PLAYER_SPEED
         self.atk_damage = consts.PLAYER_ATK_DAMAGE
         self.atk_duration = consts.PLAYER_ATK_DURATION
         self.atk_direction = pygame.math.Vector2(0, 0)
@@ -20,6 +21,9 @@ class Player(Character):
     attacks with left mouse click, and defends with right mouse click.
     """
     def handle_inputs(self, keys, mouse_click, mouse_position, delta_time):
+        # Resetting the shield state at the start of every frame prevents the
+        # player stuck in defense after the first right click
+        self.is_defending = False
 
         if keys[pygame.K_w]:
             if self.position.y > 0:
@@ -48,7 +52,7 @@ class Player(Character):
         player_center = self.get_center()
         aim = pygame.math.Vector2(mouse_position[0] - player_center.x, mouse_position[1] - player_center.y)
 
-        # Logic for attack with left mouse click
+        # Logic for attack with left mouse click and defense with right click
         if mouse_click[0] and self.atk_duration <= 0 and not self.is_defending:
             print("left click")
             self.atk_duration = 0.15  # 0.15 seconds
