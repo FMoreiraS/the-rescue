@@ -29,6 +29,7 @@ class Game:
             # in seconds, not frame-rate dependent
             delta_time = self.clock.tick(60) / 1000
 
+            self.screen.fill("ivory")
             self._handle_events()
 
             keys = pygame.key.get_pressed()
@@ -70,6 +71,7 @@ class Game:
 
     # Function to put all the images on the screen
     def _render(self):
+        self.level.draw(self.screen)
         self.player.draw(self.screen)
         player_center = self.player.get_center()
 
@@ -93,9 +95,9 @@ class Game:
 
             pygame.draw.rect(self.screen,
                              "blue",
-                             shield_position.x - (def_width / 2),
+                             (shield_position.x - (def_width / 2),
                              shield_position.y - (def_height / 2),
                              def_width,
-                             def_height)
+                             def_height))
 
         pygame.display.flip()
