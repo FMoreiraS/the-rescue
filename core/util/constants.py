@@ -1,15 +1,15 @@
-import pygame
+# import pygame
 
 # File to group all the needed constants
 
 WIN_WIDTH = 600
 WIN_HEIGHT = 600
-# WIN_SIZE = [600, 600]
+WIN_SIZE = [WIN_WIDTH, WIN_HEIGHT]
 WIN_REAL_WIDTH = WIN_WIDTH - 12
 WIN_REAL_HEIGHT = WIN_HEIGHT - 12
-SCREEN = pygame.display.set_mode(WIN_WIDTH, WIN_HEIGHT)
+# SCREEN = pygame.display.set_mode((WIN_WIDTH, WIN_HEIGHT))
 
-CLOCK = pygame.time.Clock()
+# CLOCK = pygame.time.Clock()
 
 # COLORS
 BLUE = (0, 0, 255)
@@ -19,10 +19,10 @@ RED = (255, 0, 0)
 WHITE = (255, 255, 255)
 
 # PLAYER KEYBINDINGS
-PLAYER_KEY_UP = pygame.K_w
-PLAYER_KEY_DOWN = pygame.K_s
-PLAYER_KEY_LEFT = pygame.K_a
-PLAYER_KEY_RIGHT = pygame.K_d
+# PLAYER_KEY_UP = pygame.K_w
+# PLAYER_KEY_DOWN = pygame.K_s
+# PLAYER_KEY_LEFT = pygame.K_a
+# PLAYER_KEY_RIGHT = pygame.K_d
 # PLAYER_KEY_ATTACK = pygame.mouse.get_pressed(3)[0]
 # PLAYER_KEY_DEFENSE = pygame.mouse.get_pressed(3)[1]
 
