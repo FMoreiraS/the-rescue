@@ -37,7 +37,7 @@ class Level:
             # Enemies receive information about the player to move properly
             enemy.update(player, delta_time)
 
-            # Render of the player's attack and implementation of its collision with enemies
+            # Player's attack direction and collision with enemies
             if player.atk_duration > 0:
                 reach = 25
                 atk_position = player_center + (player.atk_direction * reach)
@@ -52,12 +52,13 @@ class Level:
                 )
 
                 if sword_rect.colliderect(enemy.rect):
-                    print("Hit registered!")
+                    print("Player hit an enemy!")
                     enemy.hp -= player.atk_damage
-
+                    # Pushes enemy after hit
                     enemy.position += player.atk_direction * 15
                     enemy.rect.topleft = (enemy.position.x, enemy.position.y)
 
+            # Collision between enemy and player
             if enemy.rect.colliderect(player.rect):
                 if player.is_defending:
                     player_to_enemy_vector = pygame.math.Vector2(
@@ -71,9 +72,18 @@ class Level:
                             enemy.position += direction_to_enemy * 20
                             enemy.rect.topleft = (enemy.position.x, enemy.position.y)
                             continue
+                # Checking if player is invincible before applying damage
+                if player.hurt_timer <= 0:
+                    player.hp -= 1
+                    print(f"Player was hit! Current health: {player.hp}")
+                    player.hurt_timer = player.invincibility_duration
+                    # Push player after hit
+                    enemy_to_player_vector = pygame.math.Vector2(player_center.x - enemy.rect.centerx,
+                                                                player_center.y - enemy.rect.centery)
+                    if enemy_to_player_vector.length() > 0:
+                        player.position += enemy_to_player_vector.normalize() * 35
+                        player.rect.topleft = player.position
 
-                player.hp -= 1
-                print(f"Player was hit! Current health: {player.hp}")
 
             if enemy.hp < 0:
                 enemy.die()

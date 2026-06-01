@@ -14,6 +14,9 @@ class Player(Character):
         self.atk_direction = pygame.math.Vector2(0, 0)
         self.is_defending = False
         self.def_direction = pygame.math.Vector2(0, 0)
+        # Attributes for invincibility after hit
+        self.invincibility_duration = consts.INVINCIBILITY_DURATION
+        self.hurt_timer = 0
 
     """
     Defines player's movement and attack logic.
@@ -68,6 +71,13 @@ class Player(Character):
     def update(self, delta_time):
         if self.atk_duration > 0:
             self.atk_duration -= delta_time
+
+        if self.hurt_timer > 0:
+            self.hurt_timer -= delta_time
+            # Visual feedback of the hit
+            self.image.fill("pink")
+        else:
+            self.image.fill("red")
 
     def get_center(self):
         return pygame.Vector2(self.rect.centerx, self.rect.centery)
