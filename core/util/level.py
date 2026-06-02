@@ -13,6 +13,10 @@ class Level:
         # ones should help to create a "dark" ambience.
         self.active_enemies: pygame.sprite.Group[Enemy] = pygame.sprite.Group()
         self.defeated_enemies: pygame.sprite.Group[Enemy] = pygame.sprite.Group()
+
+        # Player will advance to upper floors by going upstairs.
+        self.staircase_rect = pygame.Rect(530, 50, 40, 40)
+
         self._load_level_data()
 
 
@@ -90,9 +94,14 @@ class Level:
                 self.active_enemies.remove(enemy)
                 self.defeated_enemies.add(enemy)
 
+    def check_next_floor_trigger(self, player):
+        if len(self.active_enemies) == 0:
+            if self.staircase_rect.colliderect(player.rect):
+                return True
+        return False
+
     def draw(self, screen):
         # Draws first defeated enemies, as part of the scenario
         self.defeated_enemies.draw(screen)
         # Living enemies are drawn after, overlaying the defeated enemies
         self.active_enemies.draw(screen)
-

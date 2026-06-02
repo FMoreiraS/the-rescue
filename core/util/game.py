@@ -60,11 +60,15 @@ class Game:
         self.level.update(self.player, delta_time)
 
         total_levels = 3
-        if len(self.level.active_enemies) == 0:
+        if self.level.check_next_floor_trigger(self.player):
             if self.current_level_index < total_levels:
                 self.current_level_index += 1
+                print(f"Player is advancing to the floor {self.current_level_index}")
+                # Level is re-instantiated to bring a new floor layout.
                 self.level = Level(self.current_level_index)
-                print(f"Roof {self.current_level_index} finished! Advancing to the next level...")
+                # Player's position must be updated for the next floor
+                self.player.position = pygame.Vector2(100, 500)
+                self.player.rect.topleft = self.player.position
             else:
                 print("Victory! Zyron is defeated and you can rescue Lily.")
 
