@@ -34,3 +34,4 @@ ATK_WIDTH = 10
 ATK_HEIGHT = 10
 DEF_WIDTH = 12
 DEF_HEIGHT = 12
+INVINCIBILITY_DURATION = 0.5  # 0.5 seconds of safety for player
