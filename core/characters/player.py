@@ -34,7 +34,7 @@ class Player(Character):
                 print('player position:', self.position.xy)
                 self.position.y -= self.speed * delta_time
         if keys[pygame.K_s]:
-            if self.position.y < consts.WIN_REAL_HEIGHT:
+            if self.position.y < consts.WIN_HEIGHT - self.image.get_height():
                 # print("move down")
                 print('player position:', self.position.xy)
                 self.position.y += self.speed * delta_time
@@ -44,7 +44,7 @@ class Player(Character):
                 print('player position:', self.position.xy)
                 self.position.x -= self.speed * delta_time
         if keys[pygame.K_d]:
-            if self.position.x < consts.WIN_REAL_WIDTH:
+            if self.position.x < consts.WIN_WIDTH - self.image.get_width():
                 # print("move right")
                 print('player position:', self.position.xy)
                 self.position.x += self.speed * delta_time
