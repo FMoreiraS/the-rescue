@@ -14,6 +14,24 @@ class Level:
         self.active_enemies: pygame.sprite.Group[Enemy] = pygame.sprite.Group()
         self.defeated_enemies: pygame.sprite.Group[Enemy] = pygame.sprite.Group()
 
+        # Definition of the walls for level 1
+        CELL_SIZE = 80  # pixels; thinking in a 16:9 layout, that is, 16 80x80 blocks and the same for the height
+        self.walls = [
+            # These blocks follow a hand-drawn layout (Perhaps it should be in the repository)
+            pygame.Rect(0 * CELL_SIZE, (8 + 1/2) * CELL_SIZE, 16 * CELL_SIZE, (CELL_SIZE/2)),  # 1
+            pygame.Rect(0 * CELL_SIZE, (4 + 1/2) * CELL_SIZE, 2 * CELL_SIZE, (3 + 1/2) * CELL_SIZE),  # 2
+            pygame.Rect(2 * CELL_SIZE, (4 + 1/2) * CELL_SIZE, 7 * CELL_SIZE, (CELL_SIZE/2)),  # 3
+            pygame.Rect(9 * CELL_SIZE, 5 * CELL_SIZE, CELL_SIZE, (2 + 1/2) * CELL_SIZE),  # 4
+            pygame.Rect(9 * CELL_SIZE, (7 + 1/2) * CELL_SIZE, 5 * CELL_SIZE, CELL_SIZE/2),  # 5
+            pygame.Rect(15 * CELL_SIZE, (7 + 1/2) * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE/2),  # 6
+            pygame.Rect(0 * CELL_SIZE, 0 * CELL_SIZE, 14 * CELL_SIZE, CELL_SIZE/2),  # 7
+            pygame.Rect(3 * CELL_SIZE, (3 + 1/2) * CELL_SIZE, 7 * CELL_SIZE, CELL_SIZE/2),  # 8
+            pygame.Rect(9 * CELL_SIZE, 3 * CELL_SIZE, CELL_SIZE, (1 + 1/2) * CELL_SIZE),  # 9
+            pygame.Rect(9 * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE, 8 * CELL_SIZE),  # 10
+            pygame.Rect(0 * CELL_SIZE, 0 * CELL_SIZE, 14 * CELL_SIZE, CELL_SIZE/2),  # 11
+            # pygame.Rect(15 * CELL_SIZE, 0 * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE), 12 would be the staircase
+        ]
+
         # Player will advance to upper floors by going upstairs.
         self.staircase_rect = pygame.Rect(530, 50, 40, 40)
 
