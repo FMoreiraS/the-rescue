@@ -54,9 +54,28 @@ class Level:
         player_center = player.get_center()
 
         # enemy: Enemy
-        for enemy in self.active_enemies:
-            # Enemies receive information about the player to move properly
+        for enemy in self.active_enemies.sprites():
+            if not enemy.is_alive: continue
+
             enemy.update(player, delta_time)
+
+            # If an enemy is in chase state, that is, moving, update() will move
+            # him and handle collisions with walls.
+            if enemy.is_chasing:
+                enemy_center = pygame.math.Vector2(enemy.rect.center)
+                direction_vector = player_center - enemy_center
+                if direction_vector.length() > 0:
+                    direction = direction_vector.normalize()
+
+                    enemy.position.x += direction.x * enemy.speed * delta_time
+                    enemy.rect.x = round(enemy.position.x)
+                    self.handle_wall_collisions(enemy, 'x')
+                    # self.handle_wall_collisions(enemy, enemy.position, delta_time, 'x')
+
+                    enemy.position.y += direction.y * enemy.speed * delta_time
+                    enemy.rect.y = (enemy.position.y)
+                    self.handle_wall_collisions(enemy, 'y')
+                    # self.handle_wall_collisions(enemy, enemy.position, delta_time, 'y')
 
             # Player's attack direction and collision with enemies
             if player.atk_duration > 0:
