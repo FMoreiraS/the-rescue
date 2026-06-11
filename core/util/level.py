@@ -2,7 +2,6 @@ import pygame
 
 from core.characters.enemy import Enemy
 
-
 class Level:
     def __init__(self, level_number):
         self.clock = pygame.time.Clock().tick(60)
@@ -15,25 +14,25 @@ class Level:
         self.defeated_enemies: pygame.sprite.Group[Enemy] = pygame.sprite.Group()
 
         # Definition of the walls for level 1
-        CELL_SIZE = 80  # pixels; thinking in a 16:9 layout, that is, 16 80x80 blocks and the same for the height
+        CELL_SIZE = 80  # pixels; thinking in a 16:9 layout, that is, 16 80x80 blocks and the same dimension for the height
         self.walls = [
             # These blocks follow a hand-drawn layout (Perhaps it should be in the repository)
-            pygame.Rect(0 * CELL_SIZE, (8 + 1/2) * CELL_SIZE, 16 * CELL_SIZE, (CELL_SIZE/2)),  # 1
-            pygame.Rect(0 * CELL_SIZE, (4 + 1/2) * CELL_SIZE, 2 * CELL_SIZE, (3 + 1/2) * CELL_SIZE),  # 2
-            pygame.Rect(2 * CELL_SIZE, (4 + 1/2) * CELL_SIZE, 7 * CELL_SIZE, (CELL_SIZE/2)),  # 3
-            pygame.Rect(9 * CELL_SIZE, 5 * CELL_SIZE, CELL_SIZE, (2 + 1/2) * CELL_SIZE),  # 4
-            pygame.Rect(9 * CELL_SIZE, (7 + 1/2) * CELL_SIZE, 5 * CELL_SIZE, CELL_SIZE/2),  # 5
-            pygame.Rect(15 * CELL_SIZE, (7 + 1/2) * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE/2),  # 6
-            pygame.Rect(0 * CELL_SIZE, 0 * CELL_SIZE, 14 * CELL_SIZE, CELL_SIZE/2),  # 7
-            pygame.Rect(3 * CELL_SIZE, (3 + 1/2) * CELL_SIZE, 7 * CELL_SIZE, CELL_SIZE/2),  # 8
-            pygame.Rect(9 * CELL_SIZE, 3 * CELL_SIZE, CELL_SIZE, (1 + 1/2) * CELL_SIZE),  # 9
-            pygame.Rect(9 * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE, 8 * CELL_SIZE),  # 10
-            pygame.Rect(0 * CELL_SIZE, 0 * CELL_SIZE, 14 * CELL_SIZE, CELL_SIZE/2),  # 11
-            # pygame.Rect(15 * CELL_SIZE, 0 * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE), 12 would be the staircase
+            pygame.Rect(0 * CELL_SIZE, 8.5 * CELL_SIZE, 16 * CELL_SIZE, (CELL_SIZE/2)),  # 1 ok
+            pygame.Rect(0 * CELL_SIZE, 4.5 * CELL_SIZE, 2 * CELL_SIZE, 3.5 * CELL_SIZE),  # 2 ok
+            pygame.Rect(2 * CELL_SIZE, 4.5 * CELL_SIZE, 7.5 * CELL_SIZE, (CELL_SIZE/2)),  # 3 ok
+            pygame.Rect(8.5 * CELL_SIZE, 5 * CELL_SIZE, CELL_SIZE, 2.5 * CELL_SIZE),  # 4
+            pygame.Rect(8.5 * CELL_SIZE, 7.5 * CELL_SIZE, 5 * CELL_SIZE, CELL_SIZE/2),  # 5 ok
+            pygame.Rect(14 * CELL_SIZE, 7.5 * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE),  # 6 ok
+            pygame.Rect(0 * CELL_SIZE, CELL_SIZE/2, CELL_SIZE, 4 * CELL_SIZE),  # 7 ok
+            pygame.Rect(1.5 * CELL_SIZE, 3.5 * CELL_SIZE, 8 * CELL_SIZE, CELL_SIZE/2),  # 8 ok
+            pygame.Rect(8.5 * CELL_SIZE, 1.5 * CELL_SIZE, CELL_SIZE, 2 * CELL_SIZE),  # 9 ok
+            pygame.Rect(8.5 * CELL_SIZE, CELL_SIZE, 8 * CELL_SIZE, CELL_SIZE/2),  # 10
+            pygame.Rect(15.5 * CELL_SIZE, 1.5 * CELL_SIZE, CELL_SIZE, 6 * CELL_SIZE),  # 11 ok
+            pygame.Rect(0 * CELL_SIZE, 0 * CELL_SIZE, 15 * CELL_SIZE, CELL_SIZE/2)  # 12 ok
         ]
 
         # Player will advance to upper floors by going upstairs.
-        self.staircase_rect = pygame.Rect(530, 50, 40, 40)
+        self.staircase_rect = pygame.Rect(15 * CELL_SIZE, 0 * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE)
 
         self._load_level_data()
 
@@ -111,6 +110,22 @@ class Level:
                 enemy.die()
                 self.active_enemies.remove(enemy)
                 self.defeated_enemies.add(enemy)
+
+    def handle_wall_collisions(self, character, delta_time, axis):
+        for wall in self.walls:
+            if character.rect.colliderect(wall):
+                if axis == 'x':
+                    if character.rect.centerx > wall.centerx:
+                        character.position.x = wall.right
+                    else:
+                        character.position.x = wall.left - character.rect.width
+                    character.rect.x = character.position.x
+                elif axis == 'y':
+                    if character.rect.centery > wall.centery:
+                        character.position.y = wall.bottom
+                    else:
+                        character.position.y = wall.top - character.rect.height
+                    character.rect.y = character.position.y
 
     def check_next_floor_trigger(self, player):
         if len(self.active_enemies) == 0:
