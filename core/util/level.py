@@ -111,21 +111,26 @@ class Level:
                 self.active_enemies.remove(enemy)
                 self.defeated_enemies.add(enemy)
 
-    def handle_wall_collisions(self, character, delta_time, axis):
+    # Checks if the player collided with a wall and prevents the player from crossing it.
+    # It is easier, more readable to check collisions on x and y-axis separately.
+    def handle_wall_collisions(self, character, axis):
         for wall in self.walls:
             if character.rect.colliderect(wall):
                 if axis == 'x':
-                    if character.rect.centerx > wall.centerx:
-                        character.position.x = wall.right
+                    # If the character is moving to the left, he/she will be near
+                    # the right edge of the wall, and the same logic applies for
+                    # other directions
+                    if character.rect.centerx < wall.centerx:
+                        character.rect.x = wall.left - character.rect.width
                     else:
-                        character.position.x = wall.left - character.rect.width
-                    character.rect.x = character.position.x
+                        character.rect.x = wall.right
+                    character.position.x = character.rect.x
                 elif axis == 'y':
-                    if character.rect.centery > wall.centery:
-                        character.position.y = wall.bottom
+                    if character.rect.centery < wall.centery:
+                        character.rect.y = wall.top - character.rect.height
                     else:
-                        character.position.y = wall.top - character.rect.height
-                    character.rect.y = character.position.y
+                        character.rect.y = wall.bottom
+                    character.position.y = character.rect.y
 
     def check_next_floor_trigger(self, player):
         if len(self.active_enemies) == 0:
