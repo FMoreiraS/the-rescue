@@ -159,10 +159,10 @@ class Level:
         return False
 
     def draw(self, screen):
-        pygame.draw.rect(screen, 'burlywood4', self.staircase_rect)
-
         for wall in self.walls:
             pygame.draw.rect(screen, 'slategray', wall)
+
+        pygame.draw.rect(screen, 'burlywood4', self.staircase_rect)
 
         # Draws first defeated enemies, as part of the scenario
         self.defeated_enemies.draw(screen)
