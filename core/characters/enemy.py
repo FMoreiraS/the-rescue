@@ -8,9 +8,10 @@ class Enemy(Character):
         super().__init__(x, y, 15, 15, hp)
         self.image.fill("darkgreen")
         self.is_alive = True
-        self.speed = 100
+        self.speed = 70
         self.is_chasing = False
         self.detection_radius = 200  # distance in pixels
+        self.direction = pygame.Vector2(0, 0)
 
     def update(self, player, delta_time):
         if not self.is_alive: return
@@ -32,9 +33,9 @@ class Enemy(Character):
         if self.is_chasing:
             direction_vector = player_center - enemy_center
             if direction_vector.length() > 0:
-                direction = direction_vector.normalize()
-                self.position += direction * self.speed * delta_time
-                self.rect.topleft = self.position
+                self.direction = direction_vector.normalize()
+            else:
+                self.direction = pygame.Vector2(0, 0)
 
         # enemy_to_player_vector = pygame.math.Vector2(
         #     player_center.x - enemy_center.x,

@@ -56,27 +56,24 @@ class Level:
 
         # enemy: Enemy
         for enemy in self.active_enemies.sprites():
-            if not enemy.is_alive: continue
-
             enemy.update(player, delta_time)
+            if not enemy.is_alive or not enemy.is_chasing: continue
 
-            # If an enemy is in chase state, that is, moving, update() will move
-            # him and handle collisions with walls.
-            if enemy.is_chasing:
-                enemy_center = pygame.math.Vector2(enemy.rect.center)
-                direction_vector = player_center - enemy_center
-                if direction_vector.length() > 0:
-                    direction = direction_vector.normalize()
+            '''
+            Enemy's movement logic, axis-based to prevent a bug that make enemies
+            to bypass walls and teleport.
+            If the enemy is moving to the left, it will be near the right edge of
+            the wall, and the same logic applies for other directions.
+            X-axis movement
+            '''
+            enemy.position.x += enemy.direction.x * enemy.speed * delta_time
+            enemy.rect.x = round(enemy.position.x)
+            self.handle_wall_collisions(enemy, 'x')
 
-                    enemy.position.x += direction.x * enemy.speed * delta_time
-                    enemy.rect.x = round(enemy.position.x)
-                    self.handle_wall_collisions(enemy, 'x')
-                    # self.handle_wall_collisions(enemy, enemy.position, delta_time, 'x')
-
-                    enemy.position.y += direction.y * enemy.speed * delta_time
-                    enemy.rect.y = (enemy.position.y)
-                    self.handle_wall_collisions(enemy, 'y')
-                    # self.handle_wall_collisions(enemy, enemy.position, delta_time, 'y')
+            # Y-axis movement
+            enemy.position.y += enemy.direction.y * enemy.speed * delta_time
+            enemy.rect.y = round(enemy.position.y)
+            self.handle_wall_collisions(enemy, 'y')
 
             # Player's attack direction and collision with enemies
             if player.atk_duration > 0:
@@ -134,23 +131,42 @@ class Level:
     # Checks if the player collided with a wall and prevents the player from crossing it.
     # It is easier, more readable to check collisions on x and y-axis separately.
     def handle_wall_collisions(self, character, axis):
-        for wall in self.walls:
-            if character.rect.colliderect(wall):
-                if axis == 'x':
-                    # If the character is moving to the left, he/she will be near
-                    # the right edge of the wall, and the same logic applies for
-                    # other directions
-                    if character.rect.centerx < wall.centerx:
-                        character.rect.x = wall.left - character.rect.width
-                    else:
-                        character.rect.x = wall.right
+        # X-axis movement
+        if axis == "x":
+            for wall in self.walls:
+                if character.rect.colliderect(wall):
+                    if character.direction.x > 0:
+                        character.rect.right = wall.left
+                    elif character.direction.x < 0:
+                        character.rect.left = wall.right
                     character.position.x = character.rect.x
-                elif axis == 'y':
-                    if character.rect.centery < wall.centery:
-                        character.rect.y = wall.top - character.rect.height
-                    else:
-                        character.rect.y = wall.bottom
+
+        # Y-axis movement
+        if axis == "x":
+            for wall in self.walls:
+                if character.rect.colliderect(wall):
+                    if character.direction.y > 0:
+                        character.rect.bottom = wall.top
+                    elif character.direction.y < 0:
+                        character.rect.top = wall.bottom
                     character.position.y = character.rect.y
+# for wall in self.walls:
+#     if character.rect.colliderect(wall):
+#         if axis == 'x':
+#             # If the character is moving to the left, he/she will be near
+#             # the right edge of the wall, and the same logic applies for
+#             # other directions
+#             if character.rect.centerx < wall.centerx:
+#                 character.rect.x = wall.left - character.rect.width
+#             else:
+#                 character.rect.x = wall.right
+#             character.position.x = character.rect.x
+#         elif axis == 'y':
+#             if character.rect.centery < wall.centery:
+#                 character.rect.y = wall.top - character.rect.height
+#             else:
+#                 character.rect.y = wall.bottom
+#             character.position.y = character.rect.y
 
     def check_next_floor_trigger(self, player):
         if len(self.active_enemies) == 0:
@@ -166,5 +182,5 @@ class Level:
 
         # Draws first defeated enemies, as part of the scenario
         self.defeated_enemies.draw(screen)
-        # Living enemies are drawn after, overlaying the defeated enemies
+        # Living enemies are drawn after, overlapping the defeated enemies
         self.active_enemies.draw(screen)
