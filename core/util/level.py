@@ -17,22 +17,23 @@ class Level:
         CELL_SIZE = 80  # pixels; thinking in a 16:9 layout, that is, 16 80x80 blocks and the same dimension for the height
         self.walls = [
             # These blocks follow a hand-drawn layout (Perhaps it should be in the repository)
+            # todo: increase block sizes to prevent "enemy teleport".
             pygame.Rect(0 * CELL_SIZE, 8.5 * CELL_SIZE, 16 * CELL_SIZE, (CELL_SIZE/2)),  # 1 ok
             pygame.Rect(0 * CELL_SIZE, 4.5 * CELL_SIZE, 2 * CELL_SIZE, 3.5 * CELL_SIZE),  # 2 ok
-            pygame.Rect(2 * CELL_SIZE, 4.5 * CELL_SIZE, 7.5 * CELL_SIZE, (CELL_SIZE/2)),  # 3 ok
-            pygame.Rect(8.5 * CELL_SIZE, 5 * CELL_SIZE, CELL_SIZE, 2.5 * CELL_SIZE),  # 4
+            pygame.Rect(1 * CELL_SIZE, 4.5 * CELL_SIZE, 8.5 * CELL_SIZE, (CELL_SIZE/2)),  # 3 ok
+            pygame.Rect(8.5 * CELL_SIZE, 4.5 * CELL_SIZE, CELL_SIZE, 3.5 * CELL_SIZE),  # 4 ok
             pygame.Rect(8.5 * CELL_SIZE, 7.5 * CELL_SIZE, 5 * CELL_SIZE, CELL_SIZE/2),  # 5 ok
-            pygame.Rect(14 * CELL_SIZE, 7.5 * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE),  # 6 ok
-            pygame.Rect(0 * CELL_SIZE, CELL_SIZE/2, CELL_SIZE, 4 * CELL_SIZE),  # 7 ok
+            pygame.Rect(14 * CELL_SIZE, 7.5 * CELL_SIZE, 2 * CELL_SIZE, 1.5 * CELL_SIZE),  # 6 ok
+            pygame.Rect(0 * CELL_SIZE, 0 * CELL_SIZE, CELL_SIZE, 5 * CELL_SIZE),  # 7 ok
             pygame.Rect(1.5 * CELL_SIZE, 3.5 * CELL_SIZE, 8 * CELL_SIZE, CELL_SIZE/2),  # 8 ok
-            pygame.Rect(8.5 * CELL_SIZE, 1.5 * CELL_SIZE, CELL_SIZE, 2 * CELL_SIZE),  # 9 ok
-            pygame.Rect(8.5 * CELL_SIZE, CELL_SIZE, 8 * CELL_SIZE, CELL_SIZE/2),  # 10
-            pygame.Rect(15.5 * CELL_SIZE, 1.5 * CELL_SIZE, CELL_SIZE, 6 * CELL_SIZE),  # 11 ok
-            pygame.Rect(0 * CELL_SIZE, 0 * CELL_SIZE, 15 * CELL_SIZE, CELL_SIZE/2)  # 12 ok
+            pygame.Rect(8.5 * CELL_SIZE, 1 * CELL_SIZE, CELL_SIZE, 3 * CELL_SIZE),  # 9 ok
+            pygame.Rect(8.5 * CELL_SIZE, 1 * CELL_SIZE, 8 * CELL_SIZE, CELL_SIZE/2),  # 10
+            pygame.Rect(15.5 * CELL_SIZE, 1 * CELL_SIZE, CELL_SIZE, 7 * CELL_SIZE),  # 11 ok
+            pygame.Rect(0 * CELL_SIZE, 0 * CELL_SIZE, 16 * CELL_SIZE, CELL_SIZE/2)  # 12 ok
         ]
 
         # Player will advance to upper floors by going upstairs.
-        self.staircase_rect = pygame.Rect(15 * CELL_SIZE, 0 * CELL_SIZE, 2 * CELL_SIZE, CELL_SIZE)
+        self.staircase_rect = pygame.Rect(15 * CELL_SIZE, 0 * CELL_SIZE, 2 * CELL_SIZE, 1 * CELL_SIZE)
 
         self._load_level_data()
 
