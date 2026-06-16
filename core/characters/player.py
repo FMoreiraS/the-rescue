@@ -33,23 +33,25 @@ class Player(Character):
                 # print("move up")
                 print('player position:', self.position.xy)
                 self.position.y -= self.speed * delta_time
+                self.rect.y = round(self.position.y)
         if keys[pygame.K_s]:
             if self.position.y < consts.WIN_HEIGHT - self.image.get_height():
                 # print("move down")
                 print('player position:', self.position.xy)
                 self.position.y += self.speed * delta_time
+                self.rect.y = round(self.position.y)
         if keys[pygame.K_a]:
             if self.position.x > 0:
                 # print("move left")
                 print('player position:', self.position.xy)
                 self.position.x -= self.speed * delta_time
+                self.rect.x = round(self.position.x)
         if keys[pygame.K_d]:
             if self.position.x < consts.WIN_WIDTH - self.image.get_width():
                 # print("move right")
                 print('player position:', self.position.xy)
                 self.position.x += self.speed * delta_time
-
-        self.rect.topleft = (self.position.x, self.position.y)
+                self.rect.x = round(self.position.x)
 
         # Player's aim based in mouse position in relation to the player
         player_center = self.get_center()
@@ -79,5 +81,28 @@ class Player(Character):
         else:
             self.image.fill("red")
 
+    # def handle_collisions(self, axis, walls):
+    #     for wall in walls:
+    #         if axis == "x":
+    #             if self.rect.colliderect(wall):
+    #                 # Moving right
+    #                 if self.rect.right - self.rect.width < wall.left:
+    #                     self.rect.right = wall.left
+    #                 # Moving left
+    #                 elif self.rect.left + self.rect.width > wall.right:
+    #                     self.rect.left = wall.right
+    #                 self.position.x = self.rect.x
+    #
+    #             # Y-axis movement
+    #         elif axis == "y":
+    #             if self.rect.colliderect(wall):
+    #                 # Moving down
+    #                 if self.rect.bottom - self.rect.height < wall.top:
+    #                     self.rect.bottom = wall.top
+    #                 # Moving up
+    #                 elif self.rect.top + self.rect.height > wall.bottom:
+    #                     self.rect.top = wall.bottom
+    #                 self.position.y = self.rect.y
+
     def get_center(self):
-        return pygame.Vector2(self.rect.centerx, self.rect.centery)
+        return pygame.math.Vector2(self.rect.centerx, self.rect.centery)
