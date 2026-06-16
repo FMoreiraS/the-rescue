@@ -5,15 +5,17 @@ from core.characters.character import Character
 
 class Player(Character):
     def __init__(self, x, y):
-        super().__init__(x, y, 10, 30, consts.PLAYER_HP)
+        super().__init__(x, y, 10, 10, consts.PLAYER_HP)
         self.image.fill("red")
         # Character attributes
         self.speed = consts.PLAYER_SPEED
         self.atk_damage = consts.PLAYER_ATK_DAMAGE
         self.atk_duration = consts.PLAYER_ATK_DURATION
         self.atk_direction = pygame.math.Vector2(0, 0)
+        self.atk_rect = None
         self.is_defending = False
         self.def_direction = pygame.math.Vector2(0, 0)
+        self.shield_rect = None
         # Attributes for invincibility after hit
         self.invincibility_duration = consts.INVINCIBILITY_DURATION
         self.hurt_timer = 0
@@ -60,13 +62,20 @@ class Player(Character):
         # Logic for attack with left mouse click and defense with right click
         if mouse_click[0] and self.atk_duration <= 0 and not self.is_defending:
             print("left click")
-            self.atk_duration = 0.15  # 0.15 seconds
+            self.atk_duration = consts.PLAYER_ATK_DURATION  # 0.15 seconds
             self.atk_direction = aim.normalize()
 
         if mouse_click[2] and self.atk_duration <= 0:
             self.is_defending = True
             print("right click")
             self.def_direction = aim.normalize()
+            shield_reach = 20
+            shield_position = player_center + (self.def_direction * shield_reach)
+            def_width = consts.DEF_WIDTH
+            def_height = consts.DEF_HEIGHT
+            shield_rect = pygame.Rect(shield_position.x - (def_width / 2),
+                                      shield_position.y - (def_height / 2), def_width, def_height)
+            self.shield_rect = shield_rect
 
 
     # Updates the player's attack duration, to make the attack hitbox disappear after a set time.
