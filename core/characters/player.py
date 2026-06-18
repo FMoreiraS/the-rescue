@@ -68,7 +68,7 @@ class Player(Character):
         if mouse_click[2] and self.atk_duration <= 0:
             self.is_defending = True
             print("right click")
-            self.def_direction = aim.normalize()
+            if aim.length() > 0: self.def_direction = aim.normalize()
             shield_reach = 20
             shield_position = player_center + (self.def_direction * shield_reach)
             def_width = consts.DEF_WIDTH
