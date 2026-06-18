@@ -35,23 +35,9 @@ class Game:
             delta_time = self.clock.tick(60) / 1000
 
             self._handle_events()
-
-            keys = pygame.key.get_pressed()
-            mouse_click = pygame.mouse.get_pressed(3)
-            mouse_pos = pygame.mouse.get_pos()
-
-            self.player.handle_inputs(keys, mouse_click, mouse_pos, delta_time)
-
             self._update(delta_time)
             self._render()
 
-            # if menu_return:
-            #     print("Game started.")
-            # else:
-            #     running = False
-            #     pygame.quit()
-            #     # quit
-            #     # sys.exit()
         pygame.quit()
 
     def reset_game(self):
