@@ -21,15 +21,16 @@ class Game:
 
         self.current_level_index = 1
         self.level = Level(self.current_level_index)
+        self.state = 'PLAYING'
 
     def run(self):
 
+    def run(self):
         while self.running:
             # Delta time to make the screen updates related to a time
             # in seconds, not frame-rate dependent
             delta_time = self.clock.tick(60) / 1000
 
-            self.screen.fill("ivory")
             self._handle_events()
 
             keys = pygame.key.get_pressed()
@@ -50,28 +51,45 @@ class Game:
             #     # sys.exit()
         pygame.quit()
 
+    def reset_game(self):
+        # Define player as global in the game
+        self.player = Player(consts.START_POINT_LV1[0], consts.START_POINT_LV1[1])
+        self.current_level_index = 1
+        self.level = Level(self.current_level_index)
+        self.state = 'PLAYING'
+
     def _handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
 
+            # Check for input when the game is over
+            if self.state == "GAME_OVER" and event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_r:
+                    self.reset_game()
+
     def _update(self, delta_time):
-        self.player.update(delta_time)
-        self.level.update(self.player, delta_time)
+        if self.state == 'PLAYING':
+            self.player.update(delta_time)
+            self.level.update(self.player, delta_time)
 
-        total_levels = 3
-        if self.level.check_next_floor_trigger(self.player):
-            if self.current_level_index < total_levels:
-                self.current_level_index += 1
-                print(f"Player is advancing to the floor {self.current_level_index}")
-                # Level is re-instantiated to bring a new floor layout.
-                self.level = Level(self.current_level_index)
-                # Player's position must be updated for the next floor
-                self.player.position = pygame.Vector2(100, 500)
-                self.player.rect.topleft = self.player.position
-            else:
-                print("Victory! Zyron is defeated and you can rescue Lily.")
+            if self.player.hp <= 0:
+                print('Player died')
+                self.state = 'GAME_OVER'
 
+            total_levels = 3
+            if self.level.check_next_floor_trigger(self.player):
+                if self.current_level_index < total_levels:
+                    self.current_level_index += 1
+                    print(f"Player is advancing to floor {self.current_level_index}")
+                    # Level is re-instantiated to bring a new floor layout.
+                    self.level = Level(self.current_level_index)
+                    # Player's position must be updated for the next floor
+                    self.player.position = pygame.Vector2(consts.START_POINT_LV1)
+                    self.player.rect.topleft = self.player.position
+                else:
+                    self.state = 'VICTORY'
+                    print("Victory! Zyron is defeated and you can rescue Lily.")
 
     # Function to put all the images on the screen
     def _render(self):
