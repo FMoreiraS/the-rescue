@@ -58,8 +58,7 @@ class Level:
         mouse_click = pygame.mouse.get_pressed(3)
         mouse_pos = pygame.mouse.get_pos()
         player.handle_inputs(keys, mouse_click, mouse_pos, delta_time)
-        self.handle_wall_collisions(player, 'x')
-        self.handle_wall_collisions(player, 'y')
+        self.handle_wall_collisions(player)
 
         # enemy: Enemy
         for enemy in self.active_enemies.sprites():
@@ -67,20 +66,17 @@ class Level:
             if not enemy.is_alive or not enemy.is_chasing: continue
 
             '''
-            Enemy's movement logic, axis-based to prevent a bug that make enemies
+            Enemy's movement logic, axis-based to prevent bugs that makes characters
             to bypass walls and teleport.
-            If the enemy is moving to the left, it will be near the right edge of
+            If the it is moving to the left, it will be near the right edge of
             the wall, and the same logic applies for other directions.
-            X-axis movement
             '''
             enemy.position.x += enemy.direction.x * enemy.speed * delta_time
             enemy.rect.x = round(enemy.position.x)
-            self.handle_wall_collisions(enemy, 'x')
-
-            # Y-axis movement
+            self.handle_wall_collisions(enemy)
             enemy.position.y += enemy.direction.y * enemy.speed * delta_time
             enemy.rect.y = round(enemy.position.y)
-            self.handle_wall_collisions(enemy, 'y')
+            self.handle_wall_collisions(enemy)
 
             # Player's attack direction and collision with enemies
             if player.atk_duration > 0:
@@ -102,12 +98,41 @@ class Level:
                     # Pushes enemy after hit
                     enemy.rect.x += player.atk_direction.x * 15
                     enemy.position.x = round(enemy.rect.x)
-                    self.handle_wall_collisions(enemy, 'x')
+                    self.handle_wall_collisions(enemy)
                     enemy.rect.y += player.atk_direction.y * 15
                     enemy.position.y = round(enemy.rect.y)
-                    self.handle_wall_collisions(enemy, 'y')
+                    self.handle_wall_collisions(enemy)
 
-            self._handle_character_collisions(enemy, player)
+            # Logic to push enemies when the player uses the shield
+            if player.is_defending:
+                player_to_enemy_vector = pygame.math.Vector2(enemy.rect.centerx - player.rect.centerx,
+                                                             enemy.rect.centery - player.rect.centery
+                                                             )
+                direction_to_enemy = player_to_enemy_vector.normalize()
+                if enemy.rect.colliderect(player.shield_rect):
+                    print("Enemy attack defended!")
+                    enemy.position.x += direction_to_enemy.x * 20
+                    enemy.rect.x = round(enemy.position.x)
+                    enemy.position.y += direction_to_enemy.y * 20
+                    enemy.rect.y = round(enemy.position.y)
+                    self.handle_wall_collisions(enemy)
+            # Logic to push the player when touched by enemies, respecting player's invincibility
+            if enemy.rect.colliderect(player.rect):
+                if player.hurt_timer <= 0:
+                    player.hp -= 1
+                    print(f"Player was hit! Current health: {player.hp}")
+                    player.hurt_timer = player.invincibility_duration
+                    # Push player after hit
+                    player_center = player.get_center()
+                    enemy_to_player_vector = pygame.math.Vector2(player_center.x - enemy.rect.centerx,
+                                                                 player_center.y - enemy.rect.centery)
+                    if enemy_to_player_vector.length() > 0:
+                        player.position.x += enemy_to_player_vector.normalize().x * 20
+                        player.rect.x = round(player.position.x)
+                        self.handle_wall_collisions(player)
+                        player.position.y += enemy_to_player_vector.normalize().y * 20
+                        player.rect.y = round(player.position.y)
+                        self.handle_wall_collisions(player)
 
             if enemy.hp <= 0:
                 enemy.die()
@@ -117,66 +142,81 @@ class Level:
     # Checks if a character collided with a wall and prevents the character from
     # crossing it. Checking collisions on x and y-axis separately was needed to
     # avoid bugs such "teleports" through wall edges.
-    def handle_wall_collisions(self, character, axis, direction=None):
+    # todo: explicar novo funcionamento da resolução de colisões, baseada em áreas
+    # de sobreposição
+    def handle_wall_collisions(self, character, axis=None, direction=None):
         for wall in self.walls:
             if character.rect.colliderect(wall):
-                if axis == "x":
-                    # If character is on the left half of the wall, push them left
-                    if character.rect.centerx < wall.centerx:
-                        character.rect.right = wall.left
-                    # Otherwise, push them right
-                    else:
-                        character.rect.left = wall.right
-                    character.position.x = character.rect.x
+                # Calculate how deep the character has penetrated each side
+                overlap_left = character.rect.right - wall.left
+                overlap_right = wall.right - character.rect.left
+                overlap_top = character.rect.bottom - wall.top
+                overlap_bottom = wall.bottom - character.rect.top
 
-                elif axis == "y":
-                    # If character is above the center of the wall, push them up
-                    if character.rect.centery < wall.centery:
-                        character.rect.bottom = wall.top
-                    # Otherwise, push them down
+                # Find the smallest overlapping distance for each axis
+                min_x = min(overlap_left, overlap_right)
+                min_y = min(overlap_top, overlap_bottom)
+
+                # Resolve along the axis with the shallowest penetration
+                if min_x < min_y:
+                    if overlap_left < overlap_right:
+                        character.rect.right = wall.left  # Hit left side -> push left
                     else:
-                        character.rect.top = wall.bottom
+                        character.rect.left = wall.right  # Hit right side -> push right
+                    character.position.x = character.rect.x
+                elif min_y < min_x:
+                    if overlap_top < overlap_bottom:
+                        character.rect.bottom = wall.top  # Hit top side -> push up
+                    else:
+                        character.rect.top = wall.bottom  # Hit bottom side -> push down
                     character.position.y = character.rect.y
 
-    def _handle_character_collisions(self, enemy, player):
-        # Collision between enemy and player
-        if player.is_defending:
-            player_to_enemy_vector = pygame.math.Vector2(enemy.rect.centerx - player.rect.centerx,
-                                                         enemy.rect.centery - player.rect.centery
-            )
-            # if player_to_enemy_vector.length() > 0:
-            direction_to_enemy = player_to_enemy_vector.normalize()
-                # if player.def_direction.dot(direction_to_enemy) > 0.5:
-            if enemy.rect.colliderect(player.shield_rect):
-                print("Enemy attack defended!")
-                enemy.position.x += direction_to_enemy.x * 20
-                enemy.rect.x = round(enemy.position.x)
-                # self.handle_wall_collisions(enemy, 'x', player.def_direction)
-                self.handle_wall_collisions(enemy, 'x')
-
-                enemy.position.y += direction_to_enemy.y * 20
-                enemy.rect.y = round(enemy.position.y)
-                # self.handle_wall_collisions(enemy, 'y', player.def_direction)
-                self.handle_wall_collisions(enemy, 'y')
-        if enemy.rect.colliderect(player.rect):
-            if player.hurt_timer <= 0:
-                player.hp -= 1
-                print(f"Player was hit! Current health: {player.hp}")
-                player.hurt_timer = player.invincibility_duration
-                # Push player after hit
-                player_center = player.get_center()
-                enemy_to_player_vector = pygame.math.Vector2(player_center.x - enemy.rect.centerx,
-                                                             player_center.y - enemy.rect.centery)
-                if enemy_to_player_vector.length() > 0:
-                    player.position.x += enemy_to_player_vector.normalize().x * 35
-                    player.rect.x = round(player.position.x)
-                    self.handle_wall_collisions(player, 'x')
-                    # self.handle_wall_collisions(player, 'x', enemy_to_player_vector.normalize())
-                    player.position.y += enemy_to_player_vector.normalize().y * 35
-                    player.rect.y = round(player.position.y)
-                    # player.handle_collisions('y', self.walls)
-                    self.handle_wall_collisions(player, 'y')
-                    # self.handle_wall_collisions(player, 'y', enemy_to_player_vector.normalize())
+    # Handle collisions between enemy and player
+    # def _handle_character_collisions(self, enemy, player):
+        # # Logic to push enemies when the player uses the shield
+        # if player.is_defending:
+        #     player_to_enemy_vector = pygame.math.Vector2(enemy.rect.centerx - player.rect.centerx,
+        #                                                  enemy.rect.centery - player.rect.centery
+        #     )
+        #     # if player_to_enemy_vector.length() > 0:
+        #     direction_to_enemy = player_to_enemy_vector.normalize()
+        #         # if player.def_direction.dot(direction_to_enemy) > 0.5:
+        #     if enemy.rect.colliderect(player.shield_rect):
+        #         print("Enemy attack defended!")
+        #         enemy.position.x += direction_to_enemy.x * 20
+        #         enemy.rect.x = round(enemy.position.x)
+        #         # self.handle_wall_collisions(enemy, 'x', player.def_direction)
+        #         # self.handle_wall_collisions(enemy, 'x')
+        #
+        #         enemy.position.y += direction_to_enemy.y * 20
+        #         enemy.rect.y = round(enemy.position.y)
+        #         # self.handle_wall_collisions(enemy, 'y', player.def_direction)
+        #         # self.handle_wall_collisions(enemy, 'y')
+        #         self.handle_wall_collisions(enemy)
+        # # Logic to push the player when touched by enemies, respecting player's invincibility
+        # if enemy.rect.colliderect(player.rect):
+        #     if player.hurt_timer <= 0:
+        #         player.hp -= 1
+        #         print(f"Player was hit! Current health: {player.hp}")
+        #         player.hurt_timer = player.invincibility_duration
+        #         # Push player after hit
+        #         player_center = player.get_center()
+        #         enemy_to_player_vector = pygame.math.Vector2(player_center.x - enemy.rect.centerx,
+        #                                                      player_center.y - enemy.rect.centery)
+        #         if enemy_to_player_vector.length() > 0:
+        #             # player.position.x += enemy_to_player_vector.normalize().x * 30
+        #             # player.rect.x = round(player.position.x)
+        #             # self.handle_wall_collisions(player, 'x')
+        #             # self.handle_wall_collisions(player, 'x', enemy_to_player_vector.normalize())
+        #             # self.handle_wall_collisions(player)
+        #             # player.position.y += enemy_to_player_vector.normalize().y * 30
+        #             # player.rect.y = round(player.position.y)
+        #             player.position += enemy_to_player_vector.normalize() * 30
+        #             player.rect = round(player.position)
+        #             # player.handle_collisions('y', self.walls)
+        #             # self.handle_wall_collisions(player, 'y')
+        #             # self.handle_wall_collisions(player, 'y', enemy_to_player_vector.normalize())
+        #             self.handle_wall_collisions(player)
 
     def check_next_floor_trigger(self, player):
         if len(self.active_enemies) == 0:
