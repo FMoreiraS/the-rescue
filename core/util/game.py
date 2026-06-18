@@ -1,4 +1,6 @@
 import pygame
+
+from core.util.hud import Hud
 from core.util import constants as consts
 from core.characters.player import Player
 from core.util.level import Level
@@ -26,7 +28,7 @@ class Game:
         self.level = Level(self.current_level_index)
         self.state = 'PLAYING'
 
-        # self.reset_game()
+        self.hud = Hud('../../assets/health_bar.png', 1, 5)
 
     def run(self):
         while self.running:
@@ -86,11 +88,11 @@ class Game:
         self.level.draw(self.screen)
         self.player.draw(self.screen)
 
-        player_center = self.player.get_center()
 
         if self.state == 'PLAYING':
             if self.player.atk_duration > 0:
                 weapon_reach = 25
+                player_center = self.player.get_center()
                 atk_position = player_center + (self.player.atk_direction * weapon_reach)
                 # Draws attack hitbox
                 atk_width = consts.ATK_WIDTH
@@ -105,7 +107,11 @@ class Game:
                 pygame.draw.rect(self.screen,
                                  "blue",
                                  self.player.shield_rect)
-        elif self.state == "GAME_OVER":
+
+        if self.state == 'PLAYING' or self.state == 'GAME_OVER':
+            self.hud.draw(self.screen, self.player)
+
+        if self.state == "GAME_OVER":
             self._render_game_over_screen()
         elif self.state == "VICTORY":
             self._render_victory_screen()
