@@ -26,10 +26,10 @@ WHITE = (255, 255, 255)
 # PLAYER_KEY_ATTACK = pygame.mouse.get_pressed(3)[0]
 # PLAYER_KEY_DEFENSE = pygame.mouse.get_pressed(3)[1]
 
-PLAYER_HP = 5
+PLAYER_MAX_HP = 5
 PLAYER_SPEED = 150
 PLAYER_ATK_DAMAGE = 50
-PLAYER_ATK_DURATION = 0.4  # seconds
+PLAYER_ATK_DURATION = 0.1  # seconds
 ATK_WIDTH = 10
 ATK_HEIGHT = 10
 DEF_WIDTH = 12

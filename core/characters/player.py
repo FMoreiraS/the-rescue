@@ -5,7 +5,7 @@ from core.characters.character import Character
 
 class Player(Character):
     def __init__(self, x, y):
-        super().__init__(x, y, 10, 10, consts.PLAYER_HP)
+        super().__init__(x, y, 10, 10, consts.PLAYER_MAX_HP)
         self.image.fill("red")
         # Character attributes
         self.speed = consts.PLAYER_SPEED
