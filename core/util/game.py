@@ -16,14 +16,17 @@ class Game:
 
         self.running = True
 
-        # Define player as global in the game
-        self.player = Player(self.win_size[0]/2, self.win_size[1]/2)
+        # Font for UI
+        self.font = pygame.font.SysFont("Arial", 40)
+        self.subfont = pygame.font.SysFont("Arial", 24)
 
+        # Define player as global in the game
+        self.player = Player(consts.START_POINT_LV1[0], consts.START_POINT_LV1[1])
         self.current_level_index = 1
         self.level = Level(self.current_level_index)
         self.state = 'PLAYING'
 
-    def run(self):
+        # self.reset_game()
 
     def run(self):
         while self.running:
@@ -93,33 +96,61 @@ class Game:
 
     # Function to put all the images on the screen
     def _render(self):
+        self.screen.fill("ivory")
         self.level.draw(self.screen)
         self.player.draw(self.screen)
+
         player_center = self.player.get_center()
 
-        if self.player.atk_duration > 0:
-            weapon_reach = 25
-            atk_position = player_center + (self.player.atk_direction * weapon_reach)
-            # Draws attack hitbox
-            atk_width = consts.ATK_WIDTH
-            atk_height = consts.ATK_HEIGHT
-            pygame.draw.rect(self.screen,
-                             "black",
-                             (atk_position.x - (atk_width / 2),
-                              atk_position.y - (atk_height / 2),
-                              atk_width,
-                              atk_height))
-        elif self.player.is_defending:
-            shield_reach = 20
-            shield_position = player_center + (self.player.def_direction * shield_reach)
-            def_width = consts.DEF_WIDTH
-            def_height = consts.DEF_HEIGHT
+        if self.state == 'PLAYING':
+            if self.player.atk_duration > 0:
+                weapon_reach = 25
+                atk_position = player_center + (self.player.atk_direction * weapon_reach)
+                # Draws attack hitbox
+                atk_width = consts.ATK_WIDTH
+                atk_height = consts.ATK_HEIGHT
+                pygame.draw.rect(self.screen,
+                                 "black",
+                                 (atk_position.x - (atk_width / 2),
+                                  atk_position.y - (atk_height / 2),
+                                  atk_width,
+                                  atk_height))
+            elif self.player.is_defending:
+                pygame.draw.rect(self.screen,
+                                 "blue",
+                                 self.player.shield_rect)
+        elif self.state == "GAME_OVER":
+            self._render_game_over_screen()
+        elif self.state == "VICTORY":
+            self._render_victory_screen()
 
-            pygame.draw.rect(self.screen,
-                             "blue",
-                             (shield_position.x - (def_width / 2),
-                             shield_position.y - (def_height / 2),
-                             def_width,
-                             def_height))
+        pygame.display.flip()
+
+    def _render_game_over_screen(self):
+        """Draws a dark overlay and Game Over messages."""
+        # Create a semi-transparent surface for a dark tint effect
+        overlay = pygame.Surface((self.win_size[0], self.win_size[1]), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 180))  # Black with 180 alpha opacity
+        self.screen.blit(overlay, (0, 0))
+
+        # Render "GAME OVER" text
+        text_surface = self.font.render("GAME OVER", True, "red")
+        text_rect = text_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 - 30))
+        self.screen.blit(text_surface, text_rect)
+
+        # Render "Press R to Restart" subtext
+        sub_surface = self.subfont.render("Press 'R' to Restart", True, "white")
+        sub_rect = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 30))
+        self.screen.blit(sub_surface, sub_rect)
+
+    def _render_victory_screen(self):
+        """Draws a celebration victory overlay."""
+        overlay = pygame.Surface((self.win_size[0], self.win_size[1]), pygame.SRCALPHA)
+        overlay.fill((20, 50, 20, 200))  # Dark green translucent tint
+        self.screen.blit(overlay, (0, 0))
+
+        text_surface = self.font.render("VICTORY!", True, "gold")
+        text_rect = text_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2))
+        self.screen.blit(text_surface, text_rect)
 
         pygame.display.flip()
