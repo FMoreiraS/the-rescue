@@ -13,3 +13,6 @@ class Character(pygame.sprite.Sprite):
         # Position with Vector2 to better transitions using delta time
         self.position = pygame.Vector2(x, y)
         self.hp = hp
+
+    def draw(self, surface):
+        surface.blit(self.image, self.rect)
