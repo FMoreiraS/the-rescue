@@ -10,7 +10,7 @@ class Player(Character):
         # Character attributes
         self.speed = consts.PLAYER_SPEED
         self.atk_damage = consts.PLAYER_ATK_DAMAGE
-        self.atk_duration = consts.PLAYER_ATK_DURATION
+        self.atk_duration = 0
         self.atk_direction = pygame.math.Vector2(0, 0)
         self.atk_rect = None
         self.is_defending = False
@@ -101,29 +101,6 @@ class Player(Character):
             self.image.fill("pink")
         else:
             self.image.fill("red")
-
-    # def handle_collisions(self, axis, walls):
-    #     for wall in walls:
-    #         if axis == "x":
-    #             if self.rect.colliderect(wall):
-    #                 # Moving right
-    #                 if self.rect.right - self.rect.width < wall.left:
-    #                     self.rect.right = wall.left
-    #                 # Moving left
-    #                 elif self.rect.left + self.rect.width > wall.right:
-    #                     self.rect.left = wall.right
-    #                 self.position.x = self.rect.x
-    #
-    #             # Y-axis movement
-    #         elif axis == "y":
-    #             if self.rect.colliderect(wall):
-    #                 # Moving down
-    #                 if self.rect.bottom - self.rect.height < wall.top:
-    #                     self.rect.bottom = wall.top
-    #                 # Moving up
-    #                 elif self.rect.top + self.rect.height > wall.bottom:
-    #                     self.rect.top = wall.bottom
-    #                 self.position.y = self.rect.y
 
     def get_center(self):
         return pygame.math.Vector2(self.rect.centerx, self.rect.centery)
