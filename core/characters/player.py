@@ -58,25 +58,37 @@ class Player(Character):
         # Player's aim based in mouse position in relation to the player
         player_center = self.get_center()
         aim = pygame.math.Vector2(mouse_position[0] - player_center.x, mouse_position[1] - player_center.y)
+        direction = aim.normalize()
 
         # Logic for attack with left mouse click and defense with right click
         if mouse_click[0] and self.atk_duration <= 0 and not self.is_defending:
             print("left click")
             self.atk_duration = consts.PLAYER_ATK_DURATION  # 0.15 seconds
-            self.atk_direction = aim.normalize()
+            self.atk_direction = direction
+            weapon_reach = 25
+            player_center = self.get_center()
+            atk_position = player_center + (self.atk_direction * weapon_reach)
+            # Draws attack hitbox
+            atk_width = consts.ATK_WIDTH
+            atk_height = consts.ATK_HEIGHT
+            self.atk_rect = pygame.Rect(
+                             (atk_position.x - (atk_width / 2),
+                              atk_position.y - (atk_height / 2),
+                              atk_width,
+                              atk_height))
 
         if mouse_click[2] and self.atk_duration <= 0:
             self.is_defending = True
             print("right click")
-            if aim.length() > 0: self.def_direction = aim.normalize()
+            if aim.length() > 0: self.def_direction = direction
             shield_reach = 20
             shield_position = player_center + (self.def_direction * shield_reach)
             def_width = consts.DEF_WIDTH
             def_height = consts.DEF_HEIGHT
-            shield_rect = pygame.Rect(shield_position.x - (def_width / 2),
-                                      shield_position.y - (def_height / 2), def_width, def_height)
-            self.shield_rect = shield_rect
-
+            self.shield_rect = pygame.Rect(shield_position.x - (def_width / 2),
+                                      shield_position.y - (def_height / 2),
+                                           def_width,
+                                           def_height)
 
     # Updates the player's attack duration, to make the attack hitbox disappear after a set time.
     def update(self, delta_time):

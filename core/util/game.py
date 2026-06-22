@@ -98,22 +98,9 @@ class Game:
 
         if self.state == 'PLAYING':
             if self.player.atk_duration > 0:
-                weapon_reach = 25
-                player_center = self.player.get_center()
-                atk_position = player_center + (self.player.atk_direction * weapon_reach)
-                # Draws attack hitbox
-                atk_width = consts.ATK_WIDTH
-                atk_height = consts.ATK_HEIGHT
-                pygame.draw.rect(self.screen,
-                                 "black",
-                                 (atk_position.x - (atk_width / 2),
-                                  atk_position.y - (atk_height / 2),
-                                  atk_width,
-                                  atk_height))
+                pygame.draw.rect(self.screen, "black", self.player.atk_rect)
             elif self.player.is_defending:
-                pygame.draw.rect(self.screen,
-                                 "blue",
-                                 self.player.shield_rect)
+                pygame.draw.rect(self.screen, "blue", self.player.shield_rect)
 
         if self.state == 'PLAYING' or self.state == 'GAME_OVER':
             self.hud.draw(self.screen, self.player)
