@@ -5,7 +5,7 @@ from core.characters.character import Character
 
 class Player(Character):
     def __init__(self, x, y):
-        super().__init__(x, y, 10, 10, consts.PLAYER_MAX_HP)
+        super().__init__(x, y, 15, 15, consts.PLAYER_MAX_HP)
         self.image.fill("red")
         # Character attributes
         self.speed = consts.PLAYER_SPEED
@@ -58,7 +58,9 @@ class Player(Character):
         # Player's aim based in mouse position in relation to the player
         player_center = self.get_center()
         aim = pygame.math.Vector2(mouse_position[0] - player_center.x, mouse_position[1] - player_center.y)
-        direction = aim.normalize()
+        direction = pygame.math.Vector2(0, 0)
+        if aim.length() > 0:
+            direction = aim.normalize()
 
         # Logic for attack with left mouse click and defense with right click
         if mouse_click[0] and self.atk_duration <= 0 and not self.is_defending:
