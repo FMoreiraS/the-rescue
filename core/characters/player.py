@@ -97,6 +97,15 @@ class Player(Character):
         if self.atk_duration > 0:
             self.atk_duration -= delta_time
 
+            weapon_reach = consts.SWORD_REACH
+            atk_position = pygame.math.Vector2(self.get_center()) + (self.atk_direction * weapon_reach)
+
+            if self.atk_rect:
+                self.atk_rect.centerx = round(atk_position.x)
+                self.atk_rect.centery = round(atk_position.y)
+        else:
+            self.atk_rect = None
+
         if self.hurt_timer > 0:
             self.hurt_timer -= delta_time
             # Visual feedback of the hit
