@@ -187,4 +187,5 @@ class Level:
         # Draws first defeated enemies, as part of the scenario
         self.defeated_enemies.draw(screen)
         # Living enemies are drawn after, overlapping the defeated enemies
-        self.active_enemies.draw(screen)
+        for enemy in self.active_enemies:
+            enemy.draw(screen)
