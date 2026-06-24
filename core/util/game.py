@@ -158,20 +158,21 @@ class Game:
         def_text = 'Defense: right click'
         aim_text = 'Move the mouse to direct attack and defense'
         start_text = 'Press SPACE to start'
+
         sub_surface1 = self.subfont.render(movement_text, True, "white")
         sub_surface2 = self.subfont.render(atk_text, True, "white")
         sub_surface3 = self.subfont.render(def_text, True, "white")
         sub_surface4 = self.subfont.render(aim_text, True, "white")
         sub_surface5 = self.subfont.render(start_text, True, "white")
+
         sub_rect1 = sub_surface1.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 30))
         sub_rect2 = sub_surface2.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 60))
         sub_rect3 = sub_surface3.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 90))
         sub_rect4 = sub_surface4.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 120))
         sub_rect5 = sub_surface5.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 150))
+
         self.screen.blit(sub_surface1, sub_rect1)
         self.screen.blit(sub_surface2, sub_rect2)
         self.screen.blit(sub_surface3, sub_rect3)
         self.screen.blit(sub_surface4, sub_rect4)
         self.screen.blit(sub_surface5, sub_rect5)
-
-        pygame.display.flip()
