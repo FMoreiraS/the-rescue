@@ -74,7 +74,7 @@ class Game:
                 print('Player died')
                 self.state = 'GAME_OVER'
 
-            total_levels = 3
+            total_levels = 2
             if self.level.check_next_floor_trigger(self.player):
                 if self.current_level_index < total_levels:
                     self.current_level_index += 1
