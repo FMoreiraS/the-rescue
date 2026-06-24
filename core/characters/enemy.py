@@ -9,6 +9,7 @@ class Enemy(Character):
         self.image.fill("darkgreen")
         self.is_alive = True
         self.speed = 70
+        self.damage = 1
         self.is_chasing = False
         self.detection_radius = 200  # distance in pixels
         self.direction = pygame.Vector2(0, 0)
@@ -36,17 +37,6 @@ class Enemy(Character):
                 self.direction = direction_vector.normalize()
             else:
                 self.direction = pygame.Vector2(0, 0)
-
-        # enemy_to_player_vector = pygame.math.Vector2(
-        #     player_center.x - enemy_center.x,
-        #     player_center.y - enemy_center.y)
-        #
-        # # Defines basic approaching behavior
-        # if enemy_to_player_vector.length() > 12:
-        #     direction = enemy_to_player_vector.normalize()
-        #     self.position += direction * self.speed * delta_time
-        #
-        #     self.rect.topleft = (self.position.x, self.position.y)
 
     def die(self):
         self.is_alive = False
