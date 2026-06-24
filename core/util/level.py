@@ -80,17 +80,7 @@ class Level:
 
             # Player's attack direction and collision with enemies
             if player.atk_duration > 0:
-                reach = 25
-                atk_position = player_center + (player.atk_direction * reach)
-
-                ATTACK_WIDTH = 10
-                ATTACK_HEIGHT = 10
-                sword_rect = pygame.Rect(
-                    atk_position.x - (ATTACK_WIDTH / 2),
-                    atk_position.y - (ATTACK_HEIGHT / 2),
-                    ATTACK_WIDTH,
-                    ATTACK_HEIGHT
-                )
+                sword_rect = player.atk_rect
 
                 if sword_rect.colliderect(enemy.rect):
                     if getattr(enemy, 'is_defending', False):
