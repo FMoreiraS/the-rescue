@@ -1,6 +1,7 @@
 import pygame
 
 from core.characters.enemy import Enemy
+from core.characters.boss import Boss
 
 class Level:
     def __init__(self, level_number):
@@ -17,7 +18,6 @@ class Level:
         CELL_SIZE = 80  # pixels; thinking in a 16:9 layout, that is, 16 80x80 blocks and the same dimension for the height
         self.walls = [
             # These blocks follow a hand-drawn layout (Perhaps it should be in the repository)
-            # todo: increase block sizes to prevent "enemy teleport".
             pygame.Rect(0 * CELL_SIZE, 8.5 * CELL_SIZE, 16 * CELL_SIZE, (CELL_SIZE/2)),  # 1 ok
             pygame.Rect(0 * CELL_SIZE, 4.5 * CELL_SIZE, 2 * CELL_SIZE, 3.5 * CELL_SIZE),  # 2 ok
             pygame.Rect(1 * CELL_SIZE, 4.5 * CELL_SIZE, 8.5 * CELL_SIZE, (CELL_SIZE/2)),  # 3 ok
