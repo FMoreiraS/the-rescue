@@ -60,7 +60,8 @@ class Game:
                     self.state = 'PLAYING'
 
             # Check for input when the game is over
-            if self.state == "GAME_OVER" and event.type == pygame.KEYDOWN:
+            if ((self.state == "GAME_OVER" or self.state == "VICTORY")
+                    and event.type == pygame.KEYDOWN):
                 if event.key == pygame.K_r:
                     self.reset_game()
 
@@ -132,14 +133,17 @@ class Game:
     def _render_victory_screen(self):
         """Draws a celebration victory overlay."""
         overlay = pygame.Surface((self.win_size[0], self.win_size[1]), pygame.SRCALPHA)
-        overlay.fill((20, 50, 20, 200))  # Dark green translucent tint
+        overlay.fill(consts.DARK_TRANSLUCENT_PURPLE)  # Dark purple translucent tint
         self.screen.blit(overlay, (0, 0))
 
         text_surface = self.font.render("VICTORY!", True, "gold")
-        text_rect = text_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2))
+        text_rect = text_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 - 20))
         self.screen.blit(text_surface, text_rect)
 
-        pygame.display.flip()
+        # Render "Press R to Restart" subtext
+        sub_surface = self.subfont.render("Press 'R' to Restart", True, "gold")
+        sub_rect = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 30))
+        self.screen.blit(sub_surface, sub_rect)
 
     # Draws the initial screen
     def _render_home_screen(self):
