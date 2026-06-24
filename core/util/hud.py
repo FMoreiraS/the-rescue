@@ -37,5 +37,7 @@ class Hud:
         # image must be edited, to contain just the frames with different
         # health ratios.
         frame_index = int((1 - health_ratio) * (self.total_frames - 1))
+        # Ensuring the index is within limits
+        frame_index = max(0, min(self.total_frames - 1, frame_index))
 
         screen.blit(self.frames[frame_index], (10, 5))
