@@ -1,5 +1,6 @@
 import pygame
 
+from util.cutscene import Cutscene
 from core.util.hud import Hud
 from core.util import constants as consts
 from core.characters.player import Player
@@ -16,21 +17,28 @@ class Game:
         self.screen = pygame.display.set_mode(self.win_size)
         pygame.display.set_caption("The Fortress")
 
-        self.running = True
-
         # Font for UI
         self.font = pygame.font.SysFont("Arial", 40)
         self.subfont = pygame.font.SysFont("Arial", 24)
 
         # Define player as global in the game
         self.player = Player(consts.START_POINT_LV1[0], consts.START_POINT_LV1[1])
+
         self.current_level_index = 1
         self.level = Level(self.current_level_index)
+        self.running = True
         self.state = 'WAITING'
 
         self.hud = Hud('././assets/health_bar.png', 1, 9)
+        self.active_cutscene = None
+
+        # Story Slides Configuration
+        self.intro_text = consts.INTRO_TEXT_PT
+
+        self.outro_text = consts.OUTRO_TEXT_PT
 
     def run(self):
+        # self._handle_bgm()
         while self.running:
             # Delta time to make the screen updates related to a time
             # in seconds, not frame-rate dependent
@@ -57,7 +65,16 @@ class Game:
             # Waits player press space to start the game
             if self.state == "WAITING" and event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_SPACE:
-                    self.state = 'PLAYING'
+                    self.state = ('INTRO')
+                    self.active_cutscene = Cutscene(self.intro_text, 'PLAYING')
+
+            # If a cutscene is active, the game waits player to press SPACE or ENTER
+            # to advance, until slides end, changing the game's state
+            if self.state in ('INTRO', 'OUTRO') and self.active_cutscene:
+                transition = self.active_cutscene.handle_input(event)
+                if transition:
+                    self.state = transition
+                    self.active_cutscene = None
 
             # Check for input when the game is over
             if ((self.state == "GAME_OVER" or self.state == "VICTORY")
@@ -85,8 +102,9 @@ class Game:
                     self.player.position = pygame.Vector2(consts.START_POINT_LV1)
                     self.player.rect.topleft = self.player.position
                 else:
-                    self.state = 'VICTORY'
-                    print("Victory! Zyron is defeated and you can rescue Lily.")
+                    self.state = 'OUTRO'
+                    self.active_cutscene = Cutscene(self.outro_text, 'VICTORY')
+                    print("Victory! Starting final cutscene.")
 
     # Function to put all the images on the screen
     def _render(self):
@@ -94,18 +112,26 @@ class Game:
         self.level.draw(self.screen)
         self.player.draw(self.screen)
 
+        # Initial screen
         if self.state == 'WAITING':
             self._render_home_screen()
 
+        # Player's HP bar
+        if self.state == 'PLAYING' or self.state == 'GAME_OVER':
+            self.hud.draw(self.screen, self.player)
+
+        # Cutscenes
+        elif self.state in ('INTRO', 'OUTRO') and self.active_cutscene:
+            self.active_cutscene.draw(self.screen, self.win_size)
+
+        # Player's sword or shield, if actives
         if self.state == 'PLAYING':
             if self.player.atk_duration > 0:
                 pygame.draw.rect(self.screen, "black", self.player.atk_rect)
             elif self.player.is_defending:
                 pygame.draw.rect(self.screen, "blue", self.player.shield_rect)
 
-        if self.state == 'PLAYING' or self.state == 'GAME_OVER':
-            self.hud.draw(self.screen, self.player)
-
+        # Final screens
         if self.state == "GAME_OVER":
             self._render_game_over_screen()
         elif self.state == "VICTORY":
