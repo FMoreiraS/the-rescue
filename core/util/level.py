@@ -40,20 +40,15 @@ class Level:
 
     def _load_level_data(self):
         if self.level_number == 1:
-            self.active_enemies.add(Enemy(80 * 2.5, 80 * 5.5, 2))
-        elif self.level_number == 2:
-            self.active_enemies.add(Enemy(100, 100, 3))
-            self.active_enemies.add(Enemy(200, 200, 3))
-            self.active_enemies.add(Enemy(300, 300, 3))
-            self.active_enemies.add(Enemy(500, 500, 3))
-            self.active_enemies.add(Enemy(200, 500, 3))
-        elif self.level_number == 3:
-            # todo: define more about the boss
-            pass
+            # self.active_enemies.add(Enemy(80 * 2.5, 80 * 5.5, 2))
+            self.active_enemies.add(Boss(80 * 2.5, 80 * 5.5))
+        # else:
+        #     self.active_enemies.empty()
+        #     self.defeated_enemies.empty()
+        #     self.active_enemies.add(Boss(consts.WIN_WIDTH/2 - 30, 200))
+            # self.walls = None
 
     def update(self, player, delta_time):
-        player_center = player.get_center()
-
         keys = pygame.key.get_pressed()
         mouse_click = pygame.mouse.get_pressed(3)
         mouse_pos = pygame.mouse.get_pos()
