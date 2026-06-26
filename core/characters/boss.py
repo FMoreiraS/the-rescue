@@ -116,7 +116,7 @@ class Boss(Enemy):
 
             safe_distance = 40
             # Back away from the player
-            if distance < safe_distance:
+            if 0 > distance < safe_distance:
                 self.direction = -(player_pos - boss_pos).normalize()
             if distance >= safe_distance:
                 self.direction = (player_pos - boss_pos).normalize()

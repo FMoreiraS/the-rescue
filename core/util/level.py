@@ -126,14 +126,18 @@ class Level:
                 self.defeated_enemies.add(enemy)
 
     # Checks if a character collided with a wall and prevents the character from
-    # crossing it. Checking collisions on x and y-axis separately was needed to
-    # avoid bugs such "teleports" through wall edges.
-    # todo: explicar novo funcionamento da resolução de colisões, baseada em áreas
-    # de sobreposição
-    def handle_wall_collisions(self, character, axis=None, direction=None):
+    # crossing it. The found solution to prevent characters bypassing walls or
+    # characters being "swallowed" by walls was to base collision calculations
+    # in how much the characters overlapped walls.
+    def handle_wall_collisions(self, character):
         for wall in self.walls:
             if character.rect.colliderect(wall):
-                # Calculate how deep the character has penetrated each side
+                # Calculate how deep the character has penetrated each side.
+                # For instance, if the character penetrated a wall by left,
+                # overlap_left will have a value greater than overlap_right,
+                # because character.rect.left is more distant from wall.right
+                # than character.rect.right is from wall.left, it does not
+                # exist overlapping by right.
                 overlap_left = character.rect.right - wall.left
                 overlap_right = wall.right - character.rect.left
                 overlap_top = character.rect.bottom - wall.top
@@ -144,17 +148,18 @@ class Level:
                 min_y = min(overlap_top, overlap_bottom)
 
                 # Resolve along the axis with the shallowest penetration
+                # Ensure the character rect "stick" to the wall side
                 if min_x < min_y:
                     if overlap_left < overlap_right:
-                        character.rect.right = wall.left  # Hit left side -> push left
+                        character.rect.right = wall.left  # Hit left side
                     else:
-                        character.rect.left = wall.right  # Hit right side -> push right
+                        character.rect.left = wall.right  # Hit right side
                     character.position.x = character.rect.x
                 elif min_y < min_x:
                     if overlap_top < overlap_bottom:
-                        character.rect.bottom = wall.top  # Hit top side -> push up
+                        character.rect.bottom = wall.top  # Hit top side
                     else:
-                        character.rect.top = wall.bottom  # Hit bottom side -> push down
+                        character.rect.top = wall.bottom  # Hit bottom side
                     character.position.y = character.rect.y
 
     def check_next_floor_trigger(self, player):
