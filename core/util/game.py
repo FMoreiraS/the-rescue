@@ -68,7 +68,7 @@ class Game:
                     self.state = ('INTRO')
                     self.active_cutscene = Cutscene(self.intro_text, 'PLAYING')
 
-            # If a cutscene is active, the game waits player to press SPACE or ENTER
+            # If a cutscene is active, the game waits player to press ENTER/RETURN
             # to advance, until slides end, changing the game's state
             if self.state in ('INTRO', 'OUTRO') and self.active_cutscene:
                 transition = self.active_cutscene.handle_input(event)

@@ -12,7 +12,7 @@ class Cutscene:
     def handle_input(self, event):
         # Advances the slide on keypress. Returns the next game state if finished
         if event.type == pygame.KEYDOWN:
-            if event.key in (pygame.K_SPACE, pygame.K_RETURN):
+            if event.key == pygame.K_RETURN:
                 self.current_slide_index += 1
 
                 # If we ran out of slides, return the target state to transition the game
@@ -24,7 +24,7 @@ class Cutscene:
     def draw(self, screen: pygame.Surface, win_size: tuple[int, int]):
         screen.fill((10, 10, 10))  # Black background
 
-        # Split text by newlines to handle multiple lines per slide nicely
+        # Split text by newlines to handle multiple lines per slide
         lines = self.slides[self.current_slide_index].split('\n')
 
         # Calculate total height of the block of text to center it vertically
@@ -39,6 +39,6 @@ class Cutscene:
             screen.blit(text_surface, text_rect)
 
         # Draw a tiny dynamic prompt in the bottom right corner
-        prompt_surface = self.prompt_font.render("Press SPACE to continue", True, "gray")
+        prompt_surface = self.prompt_font.render("Pressione ENTER para continuar ", True, "gray")
         prompt_rect = prompt_surface.get_rect(bottomright=(win_size[0] - 30, win_size[1] - 30))
         screen.blit(prompt_surface, prompt_rect)
