@@ -27,18 +27,17 @@ class Game:
         self.current_level_index = 1
         self.level = Level(self.current_level_index)
         self.running = True
-        self.state = 'WAITING'
+        self.state = 'WAITING'  # Initial state
 
         self.hud = Hud('././assets/health_bar.png', 1, 9)
         self.active_cutscene = None
+        self.current_track = None
 
         # Story Slides Configuration
         self.intro_text = consts.INTRO_TEXT_PT
-
         self.outro_text = consts.OUTRO_TEXT_PT
 
     def run(self):
-        # self._handle_bgm()
         while self.running:
             # Delta time to make the screen updates related to a time
             # in seconds, not frame-rate dependent
@@ -46,6 +45,7 @@ class Game:
 
             self._handle_events()
             self._update(delta_time)
+            self._manage_soundtrack()
             self._render()
 
         pygame.quit()
@@ -206,3 +206,46 @@ class Game:
         self.screen.blit(sub_surface3, sub_rect3)
         self.screen.blit(sub_surface4, sub_rect4)
         self.screen.blit(sub_surface5, sub_rect5)
+
+    # Auxiliary method to play the soundtrack according the game state
+    def _manage_soundtrack(self):
+        menu_track = 'Old Forest'
+        intro_track = 'Echoes of Solitude (loop)'
+        level1_track = 'Epic Quest (loop)'
+        level2_track = 'Battle of the Skies (loop)'
+        death_sfx = 'Fx 3'
+        death_track = 'Dark 5'
+        outro_track = 'Astral Serenity (loop)'
+
+        base_path = '././assets/music/name.mp3'
+
+        target_track = None
+        if self.state == 'WAITING':
+            target_track = base_path.replace('name', menu_track)
+        elif self.state == 'INTRO':
+            target_track = base_path.replace('name', intro_track)
+        elif self.state == 'PLAYING':
+            if self.level.level_number == 1:
+                target_track = base_path.replace('name', level1_track)
+            if self.level.level_number == 2:
+                target_track = base_path.replace('name', level2_track)
+        elif self.state == 'GAME_OVER':
+            target_track = base_path.replace('name', death_sfx)
+        elif self.state == 'OUTRO':
+            target_track = base_path.replace('name', outro_track)
+
+        # Guarantee that Pygame's mixer will load and play a track only if
+        # there is a track changing.
+        if target_track and self.current_track != target_track:
+            self.current_track = target_track
+            try:
+                if self.state == 'GAME_OVER':
+                    next_track = base_path.replace('name', death_track)
+                    pygame.mixer.music.queue(next_track, 'Dark 5.mp3', -1)
+                pygame.mixer.music.load(target_track)
+                if self.state == 'WAITING':
+                    pygame.mixer.music.play(-1, 3)
+                    return
+                pygame.mixer.music.play(-1)
+            except pygame.error as e:
+                print(f"Could not load audio track: {e}")
