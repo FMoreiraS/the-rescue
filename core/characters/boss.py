@@ -44,7 +44,8 @@ class Boss(Enemy):
         self.state_timer += delta_time
 
         if not self.is_enraged:
-            if self.hp <= self.max_hp * 0.30:
+            critical_hp_rate = 0.40
+            if self.hp <= self.max_hp * critical_hp_rate:
                 self.is_enraged = True
                 self.state = "FRENZY"
                 self.state_timer = 0.0
