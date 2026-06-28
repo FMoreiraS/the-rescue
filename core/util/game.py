@@ -100,7 +100,7 @@ class Game:
                 self.state = 'GAME_OVER'
 
             total_levels = 2
-            if self.level.check_next_floor_trigger():
+            if self.level.check_level_completion_trigger():
                 if self.current_level_index < total_levels:
                     self.current_level_index += 1
                     print(f"Player is advancing to floor {self.current_level_index}")

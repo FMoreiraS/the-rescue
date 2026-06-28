@@ -191,9 +191,10 @@ class Level:
                         character.rect.top = entity.bottom  # Hit bottom side
                     character.position.y = character.rect.y
 
-    def check_next_floor_trigger(self, player):
+    def check_level_completion_trigger(self):
         if len(self.active_enemies) == 0:
-            if self.staircase_rect.colliderect(player.rect):
+            final_level_number = 2
+            if self.staircase_rect.colliderect(self.player.rect) or self.level_number == final_level_number:
                 return True
         return False
 
