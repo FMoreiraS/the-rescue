@@ -11,9 +11,9 @@ class Boss(Enemy):
         self.image.fill("purple")
 
         # Scale up boss stats
-        self.max_hp = 100
+        self.max_hp = consts.BOSS_MAX_HP
         self.hp = self.max_hp
-        self.base_speed = 100
+        self.base_speed = 120
         self.speed = self.base_speed
         self.damage = 2
 
