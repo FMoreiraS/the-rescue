@@ -146,7 +146,7 @@ class Boss(Enemy):
 
             # Rapid successive swing tracking
             self.frenzy_strike_timer += delta_time
-            if self.frenzy_strike_timer >= self.swing_base_duration * 0.5:
+            if self.frenzy_strike_timer >= self.swing_base_duration * 0.5 and distance <= 15:
                 self.is_swinging = True
                 self.frenzy_strike_timer = 0.0
             else:
@@ -173,7 +173,7 @@ class Boss(Enemy):
             self.atk_rect = None
 
             # Recovery transition after 2 seconds
-            if self.state_timer >= 2.0:
+            if self.state_timer >= consts.BOSS_EXAUSTION_DURATION:
                 self.state = "FRENZY"
                 self.state_timer = 0.0
 
