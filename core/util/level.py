@@ -1,13 +1,14 @@
 import pygame
 
+import core.util.constants as consts
 from core.characters.enemy import Enemy
 from core.characters.boss import Boss
 
 class Level:
-    def __init__(self, level_number):
+    def __init__(self, level_number, player):
         self.clock = pygame.time.Clock().tick(60)
         self.level_number = level_number
-
+        self.player = player
         # Pygame allows grouping sprites. This makes easier to define 2 groups
         # of characters to render: active enemies and defeated enemies. The last
         # ones should help to create a "dark" ambience.
@@ -46,7 +47,8 @@ class Level:
         mouse_click = pygame.mouse.get_pressed(3)
         mouse_pos = pygame.mouse.get_pos()
         player.handle_inputs(keys, mouse_click, mouse_pos, delta_time)
-        self.handle_wall_collisions(player)
+        self.handle_collisions(player)
+        self.alert_enemies(player)
 
         for enemy in self.active_enemies.sprites():
             enemy.update(player, delta_time)
@@ -71,7 +73,7 @@ class Level:
 
                 if sword_rect.colliderect(enemy.rect):
                     if getattr(enemy, 'is_defending', False):
-                        print("Clang! The boss blocked your strike!")
+                        print("The boss blocked player's strike!")
                         self._push_character(player, enemy, 10)
                     else:
                         print("Direct hit on the enemy!")
@@ -206,20 +208,24 @@ class Level:
             pushed.rect.centery - pusher.rect.centery
         )
         direction_to_push = pygame.math.Vector2(0, 0)
-        if pusher_to_pushed_vector.length() > 0:
+        if pusher_to_pushed_vector.length() > 0.0:
             direction_to_push = pusher_to_pushed_vector.normalize()
 
         # The pushing itself
         pushed.position.x += direction_to_push.x * distance
         pushed.rect.x = round(pushed.position.x)
-        self.handle_wall_collisions(pushed)
+        self.handle_collisions(pushed)
         pushed.position.y += direction_to_push.y * distance
         pushed.rect.y = round(pushed.position.y)
-        self.handle_wall_collisions(pushed)
+        self.handle_collisions(pushed)
+
+        if type(pushed) == Boss:
+            pushed.received_blows += 1
 
     def draw(self, screen):
         for wall in self.walls:
-            pygame.draw.rect(screen, 'slategray', wall)
+            # pygame.draw.rect(screen, 'slategray', wall)
+            pygame.draw.rect(screen, consts.WALL_COLOR, wall)
 
         pygame.draw.rect(screen, 'burlywood4', self.staircase_rect)
 
@@ -307,4 +313,4 @@ class Level:
             if room_player_collided_with and enemy.rect.colliderect(room_player_collided_with):
                 enemy.is_chasing = True
                 enemy.image.fill('green')
-
+                
