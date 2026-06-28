@@ -42,7 +42,8 @@ class Level:
             # self.active_enemies.add(Enemy(consts.WIN_WIDTH/2 - 30, 200, 4))
             self.active_enemies.add(Boss(cell_size * 6, cell_size * 2))
 
-    def update(self, player, delta_time):
+    def update(self, delta_time):
+        player = self.player
         keys = pygame.key.get_pressed()
         mouse_click = pygame.mouse.get_pressed(3)
         mouse_pos = pygame.mouse.get_pos()
@@ -237,7 +238,7 @@ class Level:
 
     # Auxiliary method to change soldiers' state to "chase" only when player is
     # in the same room they are inside
-    def alert_enemies(self, player):
+    def alert_enemies(self):
         if len(self.active_enemies) <= 0: return
 
         walls: list[pygame.Rect] = self.walls
