@@ -9,7 +9,8 @@ class Enemy(Character):
         self.image.fill("darkgreen")
         self.is_alive = True
         self.base_hp = hp
-        self.speed = 70
+        # self.speed = 70
+        self.speed = 100
         self.damage = 1
         self.is_chasing = False
         # self.detection_radius = 200  # distance in pixels
