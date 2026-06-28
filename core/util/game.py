@@ -94,14 +94,14 @@ class Game:
                 self.state = 'GAME_OVER'
 
             total_levels = 2
-            if self.level.check_next_floor_trigger(self.player):
+            if self.level.check_next_floor_trigger():
                 if self.current_level_index < total_levels:
                     self.current_level_index += 1
                     print(f"Player is advancing to floor {self.current_level_index}")
                     # Level is re-instantiated to bring a new floor layout.
-                    self.level = Level(self.current_level_index)
+                    self.level = Level(self.current_level_index, self.player)
                     # Player's position must be updated for the next floor
-                    self.player.position = pygame.Vector2(consts.START_POINT_LV1)
+                    self.player.position = consts.START_POINT_LV2
                     self.player.rect.topleft = self.player.position
                 else:
                     self.state = 'OUTRO'
