@@ -8,6 +8,7 @@ class Enemy(Character):
         super().__init__(x, y, 15, 15, hp)
         self.image.fill("darkgreen")
         self.is_alive = True
+        self.base_hp = hp
         self.speed = 70
         self.damage = 1
         self.is_chasing = False
@@ -37,6 +38,10 @@ class Enemy(Character):
                 self.direction = direction_vector.normalize()
             else:
                 self.direction = pygame.Vector2(0, 0)
+
+    def alarm(self):
+        self.is_chasing = True
+        self.image.fill('green')
 
     def die(self):
         self.is_alive = False
