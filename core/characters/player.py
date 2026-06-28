@@ -31,7 +31,7 @@ class Player(Character):
         self.is_defending = False
 
         if keys[pygame.K_w]:
-            if self.position.y > 0:
+            if self.position.y > 0.0:
                 # print("move up")
                 print('player position:', self.position.xy)
                 self.position.y -= self.speed * delta_time
@@ -43,7 +43,7 @@ class Player(Character):
                 self.position.y += self.speed * delta_time
                 self.rect.y = round(self.position.y)
         if keys[pygame.K_a]:
-            if self.position.x > 0:
+            if self.position.x > 0.0:
                 # print("move left")
                 print('player position:', self.position.xy)
                 self.position.x -= self.speed * delta_time
@@ -65,7 +65,7 @@ class Player(Character):
         # Logic for attack with left mouse click and defense with right click
         if mouse_click[0] and self.atk_duration <= 0 and not self.is_defending:
             print("left click")
-            self.atk_duration = consts.PLAYER_ATK_DURATION  # 0.15 seconds
+            self.atk_duration = consts.PLAYER_ATK_DURATION
             self.atk_direction = direction
             weapon_reach = 25
             player_center = self.get_center()
@@ -82,8 +82,8 @@ class Player(Character):
         if mouse_click[2] and self.atk_duration <= 0:
             self.is_defending = True
             print("right click")
-            if aim.length() > 0: self.def_direction = direction
-            shield_reach = 20
+            self.def_direction = direction
+            shield_reach = consts.SHIELD_REACH
             shield_position = player_center + (self.def_direction * shield_reach)
             def_width = consts.DEF_WIDTH
             def_height = consts.DEF_HEIGHT
@@ -94,6 +94,7 @@ class Player(Character):
 
     # Updates the player's attack duration, to make the attack hitbox disappear after a set time.
     def update(self, delta_time):
+        # Ensures the atk_rect will follow the player's position during movement
         if self.atk_duration > 0:
             self.atk_duration -= delta_time
 
