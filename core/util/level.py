@@ -49,7 +49,7 @@ class Level:
         mouse_pos = pygame.mouse.get_pos()
         player.handle_inputs(keys, mouse_click, mouse_pos, delta_time)
         self.handle_collisions(player)
-        self.alert_enemies(player)
+        self.alert_enemies()
 
         for enemy in self.active_enemies.sprites():
             enemy.update(player, delta_time)

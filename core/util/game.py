@@ -28,12 +28,12 @@ class Game:
         # self.player.position = consts.START_POINT_LV2
         self.player.rect.topleft = self.player.position.x, self.player.position.y
 
-        self.current_level_index = 1
-        # self.current_level_index = 2 # test
+        # self.current_level_index = 1
+        self.current_level_index = 2 # test
         self.level = Level(self.current_level_index, self.player)
         self.running = True
-        self.state = 'WAITING'  # Default
-        # self.state = 'PLAYING'  # Test
+        # self.state = 'WAITING'  # Default
+        self.state = 'PLAYING'  # Test
 
         self.hud = Hud('././assets/health_bar.png', 1, 9)
         self.active_cutscene = None
@@ -93,7 +93,7 @@ class Game:
     def _update(self, delta_time):
         if self.state == 'PLAYING':
             self.player.update(delta_time)
-            self.level.update(self.player, delta_time)
+            self.level.update(delta_time)
 
             if self.player.hp <= 0:
                 print('Player died')
