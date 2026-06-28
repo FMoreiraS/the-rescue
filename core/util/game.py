@@ -1,6 +1,6 @@
 import pygame
 
-from util.cutscene import Cutscene
+from core.util.cutscene import Cutscene
 from core.util.hud import Hud
 from core.util import constants as consts
 from core.characters.player import Player
