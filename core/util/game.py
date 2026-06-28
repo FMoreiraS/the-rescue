@@ -15,25 +15,31 @@ class Game:
         self.clock = pygame.time.Clock()
         self.win_size = consts.WIN_SIZE
         self.screen = pygame.display.set_mode(self.win_size)
-        pygame.display.set_caption("The Fortress")
+        # pygame.display.set_caption("The Fortress")
+        pygame.display.set_caption("O Resgate")
 
         # Font for UI
-        self.font = pygame.font.SysFont("Arial", 40)
+        # self.font = pygame.font.SysFont("Arial", 40)
+        self.font = pygame.font.SysFont("Arial", 64)
         self.subfont = pygame.font.SysFont("Arial", 24)
 
         # Define player as global in the game
-        self.player = Player(consts.START_POINT_LV1[0], consts.START_POINT_LV1[1])
+        self.player = Player(consts.START_POINT_LV1.x, consts.START_POINT_LV1.y)
+        # self.player.position = consts.START_POINT_LV2
+        self.player.rect.topleft = self.player.position.x, self.player.position.y
 
         self.current_level_index = 1
-        self.level = Level(self.current_level_index)
+        # self.current_level_index = 2 # test
+        self.level = Level(self.current_level_index, self.player)
         self.running = True
-        self.state = 'WAITING'  # Initial state
+        self.state = 'WAITING'  # Default
+        # self.state = 'PLAYING'  # Test
 
         self.hud = Hud('././assets/health_bar.png', 1, 9)
         self.active_cutscene = None
         self.current_track = None
 
-        # Story Slides Configuration
+        # Story texts
         self.intro_text = consts.INTRO_TEXT_PT
         self.outro_text = consts.OUTRO_TEXT_PT
 
