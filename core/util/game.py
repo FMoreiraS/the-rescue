@@ -81,6 +81,8 @@ class Game:
                     and event.type == pygame.KEYDOWN):
                 if event.key == pygame.K_r:
                     self.reset_game()
+                elif event.key == pygame.K_q:
+                    self.state = 'WAITING'
 
     def _update(self, delta_time):
         if self.state == 'PLAYING':
