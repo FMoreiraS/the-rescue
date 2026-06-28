@@ -132,7 +132,7 @@ ENCERRAMENTO
 Depois da longa batalha com Zyron, Leon, exausto, procurou Lily em todos os lugares, até que encontrou-a
 num quarto pequeno e escuro, no subsolo, acorrentada e lacrimosa. Ele tinha arracado da cintura
 de Zyron uma chave, supondo que poderia precisar dela para resgatar Lily. Então usou a chave para libertar
-sua amada. E eles partiram para casa, confortados pelo céu estrelado, pelo vento ameno e por estarem
+sua amada. E eles partiram para casa, confortados pelo céu estrelado, pelo frescor dos ventos e por estarem
 juntos novamente.
 
 TRADUÇÃO PARA INGLÊS (PARA UM POSSÍVEL BRANCH ALTERNATIVO)
@@ -172,5 +172,5 @@ OUTRO_TEXT_PT = [
     "até que encontrou-a num quarto pequeno e escuro, \nno subsolo, acorrentada e lacrimosa.",
     "Ele tinha arracado da cintura de Zyron uma chave, supondo que poderia \nprecisar dela para resgatar Lily.",
     "Então usou a chave para libertar sua amada.",
-    "E eles partiram para casa, confortados pelo céu estrelado, pelo vento ameno \ne por estarem juntos novamente."
+    "E eles partiram para casa, confortados pelo céu estrelado,\n pelo frescor dos ventos \ne por estarem juntos novamente."
 ]
