@@ -115,37 +115,80 @@ class Level:
     # crossing it. The found solution to prevent characters bypassing walls or
     # characters being "swallowed" by walls was to base collision calculations
     # in how much the characters overlapped walls.
-    def handle_wall_collisions(self, character):
+    def handle_collisions(self, character):
+        # for wall in self.walls:
+        #     if character.rect.colliderect(wall):
+        #         # Calculate how deep the character has penetrated each side.
+        #         # For instance, if the character penetrated a wall by left,
+        #         # overlap_left will have a value greater than overlap_right,
+        #         # because character.rect.left is more distant from wall.right
+        #         # than character.rect.right is from wall.left, it does not
+        #         # exist overlapping by right.
+        #         overlap_left = character.rect.right - wall.left
+        #         overlap_right = wall.right - character.rect.left
+        #         overlap_top = character.rect.bottom - wall.top
+        #         overlap_bottom = wall.bottom - character.rect.top
+        #
+        #         # Find the smallest overlapping distance for each axis
+        #         min_x = min(overlap_left, overlap_right)
+        #         min_y = min(overlap_top, overlap_bottom)
+        #
+        #         # Resolve along the axis with the shallowest penetration
+        #         # Ensure the character rect "stick" to the wall side
+        #         if min_x < min_y:
+        #             if overlap_left < overlap_right:
+        #                 character.rect.right = wall.left  # Hit left side
+        #             else:
+        #                 character.rect.left = wall.right  # Hit right side
+        #             character.position.x = character.rect.x
+        #         elif min_y < min_x:
+        #             if overlap_top < overlap_bottom:
+        #                 character.rect.bottom = wall.top  # Hit top side
+        #             else:
+        #                 character.rect.top = wall.bottom  # Hit bottom side
+        #             character.position.y = character.rect.y
+        #
+        entity_rects: list[pygame.Rect] = []
         for wall in self.walls:
-            if character.rect.colliderect(wall):
-                # Calculate how deep the character has penetrated each side.
-                # For instance, if the character penetrated a wall by left,
-                # overlap_left will have a value greater than overlap_right,
-                # because character.rect.left is more distant from wall.right
-                # than character.rect.right is from wall.left, it does not
-                # exist overlapping by right.
-                overlap_left = character.rect.right - wall.left
-                overlap_right = wall.right - character.rect.left
-                overlap_top = character.rect.bottom - wall.top
-                overlap_bottom = wall.bottom - character.rect.top
+            entity_rects.append(wall)
+        # An enemy will not overlap other
+        for enemy in self.active_enemies.sprites():
+            if enemy == character: continue  # No character can collide with itself
+            entity_rects.append(enemy.rect)
+
+        for entity in entity_rects:
+            # if type(entity) == Player and type(character) == Player: continue
+            if character.rect.colliderect(entity):
+                '''
+                Calculate how deep the character has penetrated each side.
+                For instance, if the character penetrated a wall by left,
+                overlap_left will have a value greater than overlap_right,
+                because character.rect.left is more distant from wall.right
+                than character.rect.right is from wall.left, it does not
+                exist overlapping by right.
+                '''
+                overlap_left = character.rect.right - entity.left
+                overlap_right = entity.right - character.rect.left
+                overlap_top = character.rect.bottom - entity.top
+                overlap_bottom = entity.bottom - character.rect.top
 
                 # Find the smallest overlapping distance for each axis
                 min_x = min(overlap_left, overlap_right)
                 min_y = min(overlap_top, overlap_bottom)
 
                 # Resolve along the axis with the shallowest penetration
-                # Ensure the character rect "stick" to the wall side
+                # Ensure the character rect "stick" to the entity side
                 if min_x < min_y:
                     if overlap_left < overlap_right:
-                        character.rect.right = wall.left  # Hit left side
+                        character.rect.right = entity.left  # Hit left side
                     else:
-                        character.rect.left = wall.right  # Hit right side
+                        character.rect.left = entity.right  # Hit right side
                     character.position.x = character.rect.x
                 elif min_y < min_x:
                     if overlap_top < overlap_bottom:
-                        character.rect.bottom = wall.top  # Hit top side
+                        character.rect.bottom = entity.top  # Hit top side
                     else:
-                        character.rect.top = wall.bottom  # Hit bottom side
+                        character.rect.top = entity.bottom  # Hit bottom side
                     character.position.y = character.rect.y
 
     def check_next_floor_trigger(self, player):
