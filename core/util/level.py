@@ -317,5 +317,8 @@ class Level:
                 break
         for enemy in self.active_enemies.sprites():
             if room_player_collided_with and enemy.rect.colliderect(room_player_collided_with):
-                enemy.alarm()
+                if getattr(enemy, 'state', 'IDLE') == 'IDLE':
+                    enemy.state = 'CHASE'
+                else:
+                    enemy.alarm()
                 

@@ -18,7 +18,7 @@ class Boss(Enemy):
         self.damage = 2
 
         # Core State Machine configuration
-        self.state = "CHASE"  # Start by hunting player
+        self.state = "IDLE"  # Start by hunting player
         self.state_timer = 0.0
         self.is_enraged = False
 
@@ -70,13 +70,16 @@ class Boss(Enemy):
         player_pos = pygame.Vector2(player.rect.center)
         boss_pos = pygame.Vector2(self.rect.center)
         distance = boss_pos.distance_to(player_pos)
+        player_to_enemy_vector = player_pos - boss_pos
+        direction = pygame.math.Vector2(0, 0)
+
+        if player_to_enemy_vector.length() > 0: direction = player_to_enemy_vector.normalize()
 
         if self.state == "CHASE":
             self.is_defending = False
-            # chase_timeout = random.uniform(1.5, 5)
 
             if distance > 0:
-                self.direction = (player_pos - boss_pos).normalize()
+                self.direction = direction
                 self.atk_direction = self.direction
             else:
                 self.direction = pygame.Vector2(0, 0)
@@ -93,7 +96,7 @@ class Boss(Enemy):
             if distance < minimal_distance_to_attack:
                 self.state = "ATTACK"
                 self.state_timer = 0.0
-                self.direction = (player_pos - boss_pos).normalize()
+                self.direction = direction
 
         elif self.state == "ATTACK":
             self._cast_atk_rect()
