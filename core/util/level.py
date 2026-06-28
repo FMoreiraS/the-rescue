@@ -23,40 +23,23 @@ class Level:
 
     def _load_level_data(self):
         # Definition of the walls for levels
-        # These blocks follow a hand-drawn layout (Perhaps it should be in the repository)
-        cell_size = 80  # pixels; thinking in a 16:9 layout, that is, 16 80x80 blocks and the same dimension for the height
-        level1_walls = [
-            pygame.Rect(0 * cell_size, 8.5 * cell_size, 16 * cell_size, (cell_size / 2)),  # 1 ok
-            pygame.Rect(0 * cell_size, 4.5 * cell_size, 2 * cell_size, 3.5 * cell_size),  # 2 ok
-            pygame.Rect(1 * cell_size, 4.5 * cell_size, 8.5 * cell_size, (cell_size / 2)),  # 3 ok
-            pygame.Rect(8.5 * cell_size, 4.5 * cell_size, cell_size, 3.5 * cell_size),  # 4 ok
-            pygame.Rect(8.5 * cell_size, 7.5 * cell_size, 5 * cell_size, cell_size / 2),  # 5 ok
-            pygame.Rect(14 * cell_size, 7.5 * cell_size, 2 * cell_size, 1.5 * cell_size),  # 6 ok
-            pygame.Rect(0 * cell_size, 0 * cell_size, cell_size, 5 * cell_size),  # 7 ok
-            pygame.Rect(1.5 * cell_size, 3.5 * cell_size, 8 * cell_size, cell_size / 2),  # 8 ok
-            pygame.Rect(8.5 * cell_size, 1 * cell_size, cell_size, 3 * cell_size),  # 9 ok
-            pygame.Rect(8.5 * cell_size, 1 * cell_size, 8 * cell_size, cell_size / 2),  # 10
-            pygame.Rect(15.5 * cell_size, 1 * cell_size, cell_size, 7 * cell_size),  # 11 ok
-            pygame.Rect(0 * cell_size, 0 * cell_size, 16 * cell_size, cell_size / 2)  # 12 ok
-        ]
-        level2_walls = [
-            pygame.Rect(0 * cell_size, 0 * cell_size, 16 * cell_size, cell_size/2),
-            pygame.Rect(0 * cell_size, 8.5 * cell_size, 16 * cell_size, cell_size/2),
-            pygame.Rect(0 * cell_size, 0 * cell_size, 0.5 * cell_size, 9 * cell_size),
-            pygame.Rect(15.5 * cell_size, 0 * cell_size, 0.5 * cell_size, 9 * cell_size)
-        ]
+        cell_size = consts.CELL_SIZE
+        staircase_size = [0.5 * cell_size, 0.5 * cell_size]
         if self.level_number == 1:
-            self.walls = level1_walls
-            self.staircase_rect = pygame.Rect(15 * cell_size, 0 * cell_size, 2 * cell_size, 1 * cell_size)
-
+            self.walls = consts.LV1_WALLS
+            self.staircase_rect = pygame.Rect(15.5 * cell_size, 0.5 * cell_size, staircase_size[0], staircase_size[1])
             # self.active_enemies.add(Enemy(80 * 2.5, 80 * 5.5, 2))
-            self.active_enemies.add(Boss(80 * 2.5, 80 * 5.5))
-        # else:
-        #     self.walls = level2_walls
-        #     self.active_enemies.empty()
-        #     self.defeated_enemies.empty()
+            self.active_enemies.add(consts.LV1_ENEMIES)
+            # self.active_enemies.add(Boss(80 * 2.5, 80 * 5.5))
+        else:
+            self.walls = consts.LV2_WALLS
+            self.active_enemies.empty()
+            self.defeated_enemies.empty()
+            self.staircase_rect = pygame.Rect(14.5 * cell_size, 0.5 * cell_size, staircase_size[0], staircase_size[1])
 
-            # self.active_enemies.add(Boss(consts.WIN_WIDTH/2 - 30, 200))
+            self.active_enemies.add(Enemy(cell_size * 14.55, cell_size * 7.2, 6))
+            # self.active_enemies.add(Enemy(consts.WIN_WIDTH/2 - 30, 200, 4))
+            self.active_enemies.add(Boss(cell_size * 6, cell_size * 2))
 
     def update(self, player, delta_time):
         keys = pygame.key.get_pressed()
