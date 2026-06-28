@@ -43,6 +43,13 @@ class Game:
         self.intro_text = consts.INTRO_TEXT_PT
         self.outro_text = consts.OUTRO_TEXT_PT
 
+        # Transition attributes
+        self.fade_surface = pygame.Surface(self.win_size)
+        self.fade_mode = None
+        self.fade_alpha = 0
+        self.fade_target_state = None
+        self.fade_speed = 255 / 2
+
     def run(self):
         while self.running:
             # Delta time to make the screen updates related to a time
@@ -52,6 +59,7 @@ class Game:
             self._handle_events()
             self._update(delta_time)
             self._manage_soundtrack()
+            self._update_transitions(delta_time)
             self._render()
 
         pygame.quit()
@@ -70,8 +78,10 @@ class Game:
 
             # Waits player press space to start the game
             if self.state == "WAITING" and event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_SPACE:
-                    self.state = ('INTRO')
+                if event.key == pygame.K_SPACE and self.fade_mode is None:
+                    # self.state = ('INTRO')
+                    self.fade_mode = 'OUT'
+                    self.fade_target_state = 'INTRO'
                     self.active_cutscene = Cutscene(self.intro_text, 'PLAYING')
 
             # If a cutscene is active, the game waits player to press ENTER/RETURN
@@ -110,7 +120,10 @@ class Game:
                     self.player.position = consts.START_POINT_LV2
                     self.player.rect.topleft = self.player.position
                 else:
-                    self.state = 'OUTRO'
+                    # self.state = 'OUTRO'
+                    self.fade_mode = 'OUT'
+                    self.fade_target_state = 'OUTRO'
+                    self.fade_speed = 255 / 2
                     self.active_cutscene = Cutscene(self.outro_text, 'VICTORY')
                     print("Victory! Starting final cutscene.")
 
@@ -145,6 +158,11 @@ class Game:
             self._render_game_over_screen()
         elif self.state == "VICTORY":
             self._render_final_screen()
+
+        # Fading transition
+        if self.fade_alpha > 0:
+            self.fade_surface.set_alpha(round(self.fade_alpha))
+            self.screen.blit(self.fade_surface, (0, 0))
 
         pygame.display.flip()
 
@@ -281,3 +299,25 @@ class Game:
                 pygame.mixer.music.play(-1, skipped_secs)
             except pygame.error as e:
                 print(f"Could not load audio track: {e}")
+
+    # Manage the fade in/out effects
+    def _update_transitions(self, delta_time):
+        max_alpha = 255 if not self.fade_target_state == 'GAME_OVER' else 180
+        if self.fade_mode == 'OUT':
+            # Fading to black
+            self.fade_alpha += self.fade_speed * delta_time
+            # if self.fade_alpha == max_alpha/2: self.state = self.fade_target_state
+            if self.fade_alpha >= max_alpha:
+                self.fade_alpha = max_alpha
+                # Screen is completely black! Now safely swap the underlying game state
+                self.state = self.fade_target_state
+                # Immediately begin fading back in to show the new screen
+                self.fade_mode = 'IN'
+
+        elif self.fade_mode == 'IN':
+            # Fading from black back to visible
+            self.fade_alpha -= self.fade_speed * delta_time
+            if self.fade_alpha == max_alpha/2: self.state = self.fade_target_state
+            if self.fade_alpha <= 0:
+                self.fade_alpha = 0
+                self.fade_mode = None
