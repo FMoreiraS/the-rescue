@@ -52,9 +52,9 @@ class Game:
 
     def reset_game(self):
         # Define player as global in the game
-        self.player = Player(consts.START_POINT_LV1[0], consts.START_POINT_LV1[1])
+        self.player = Player(consts.START_POINT_LV1.x, consts.START_POINT_LV1.y)
         self.current_level_index = 1
-        self.level = Level(self.current_level_index)
+        self.level = Level(self.current_level_index, self.player)
         self.state = 'PLAYING'
 
     def _handle_events(self):
