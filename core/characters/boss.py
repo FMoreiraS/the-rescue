@@ -28,6 +28,7 @@ class Boss(Enemy):
         self.chase_timeout = random.uniform(1.5, 5)
         self.defense_duration = random.uniform(1.5, 5)
         self.is_defending = False
+        self.received_blows = 0
 
         # Phase 2 (Frenzy) Specifics
         self.frenzy_strike_timer = 0.0
@@ -82,12 +83,13 @@ class Boss(Enemy):
 
             # If the player is defending or avoiding, the enemy would not try
             # to attack the player for undetermined time
-            if self.state_timer >= self.chase_timeout:
+            if self.state_timer >= self.chase_timeout or self.received_blows >= 6:
                 self.state = "RETREAT_DEFEND"
                 self.state_timer = 0.0
+                self.received_blows = 0
 
             # If within striking distance, trigger an attack
-            minimal_distance_to_attack = 30
+            minimal_distance_to_attack = 20
             if distance < minimal_distance_to_attack:
                 self.state = "ATTACK"
                 self.state_timer = 0.0
@@ -117,8 +119,10 @@ class Boss(Enemy):
 
             safe_distance = 40
             # Back away from the player
-            if 0 > distance < safe_distance:
-                self.direction = -(player_pos - boss_pos).normalize()
+            if distance < safe_distance:
+                boss_to_player_vector = pygame.Vector2(boss_pos - player_pos)
+                if boss_to_player_vector.length() > 0:
+                    self.direction = -(player_pos - boss_pos).normalize()
             if distance >= safe_distance:
                 self.direction = (player_pos - boss_pos).normalize()
 
