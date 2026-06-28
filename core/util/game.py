@@ -23,13 +23,14 @@ class Game:
         self.font = pygame.font.SysFont("Arial", 64)
         self.subfont = pygame.font.SysFont("Arial", 24)
 
-        # Define player as global in the game
+        # Player
         self.player = Player(consts.START_POINT_LV1.x, consts.START_POINT_LV1.y)
         # self.player.position = consts.START_POINT_LV2
         self.player.rect.topleft = self.player.position.x, self.player.position.y
 
-        # self.current_level_index = 1
-        self.current_level_index = 2 # test
+        # Game flow core
+        self.current_level_index = 1
+        # self.current_level_index = 2 # test
         self.level = Level(self.current_level_index, self.player)
         self.running = True
         # self.state = 'WAITING'  # Default
