@@ -159,38 +159,44 @@ class Game:
         sub_rect = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 30))
         self.screen.blit(sub_surface, sub_rect)
 
-    def _render_victory_screen(self):
-        """Draws a celebration victory overlay."""
+    def _render_final_screen(self):
         overlay = pygame.Surface((self.win_size[0], self.win_size[1]), pygame.SRCALPHA)
-        overlay.fill(consts.DARK_TRANSLUCENT_PURPLE)  # Dark purple translucent tint
+        # overlay.fill((60, 0, 0))
+        overlay.fill((0, 0, 0))
         self.screen.blit(overlay, (0, 0))
 
-        text_surface = self.font.render("VICTORY!", True, "gold")
+        # text_surface = self.font.render("VITÓRIA!", True, "gold")
+        # text_surface = self.font.render("OBRIGADO POR JOGAR", True, "white")
+        text_surface = self.font.render("O RESGATE", True, "white")
         text_rect = text_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 - 20))
         self.screen.blit(text_surface, text_rect)
 
-        # Render "Press R to Restart" subtext
-        sub_surface = self.subfont.render("Press 'R' to Restart", True, "gold")
-        sub_rect = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 30))
+        sub_surface = self.subfont.render("Pressione R para recomeçar", True, "white")
+        # sub_rect = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 30))
+        sub_rect = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] - 60))
         self.screen.blit(sub_surface, sub_rect)
+
+        sub_surface2 = self.subfont.render("Pressione Q para voltar ao menu", True, "white")
+        sub_rect2 = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] - 20))
+        self.screen.blit(sub_surface2, sub_rect2)
 
     # Draws the initial screen
     def _render_home_screen(self):
         image = pygame.Surface((self.win_size[0], self.win_size[1]))
-        image.fill((10, 10, 10))  # Dark gray
+        image.fill((0, 0, 0))  # Dark gray
         self.screen.blit(image, (0, 0))
 
         # Render the game's name
-        text_surface = self.font.render("The Fortress", True, "white")
-        text_rect = text_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 - 20))
+        text_surface = self.font.render("O RESGATE", True, "white")
+        text_rect = text_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 - 30))
         self.screen.blit(text_surface, text_rect)
 
         # Render game's controls subtext
-        movement_text = 'Movement: A, W, S, D'
-        atk_text = 'Attack: left click'
-        def_text = 'Defense: right click'
-        aim_text = 'Move the mouse to direct attack and defense'
-        start_text = 'Press SPACE to start'
+        movement_text = 'Movimento: A, W, S, D'
+        atk_text = 'Ataque: clique esquerdo'
+        def_text = 'Defesa: clique direito'
+        aim_text = 'Mova o mouse para direcionar ataques e defesas'
+        start_text = 'Pressione ESPAÇO para começar'
 
         sub_surface1 = self.subfont.render(movement_text, True, "white")
         sub_surface2 = self.subfont.render(atk_text, True, "white")
@@ -198,11 +204,11 @@ class Game:
         sub_surface4 = self.subfont.render(aim_text, True, "white")
         sub_surface5 = self.subfont.render(start_text, True, "white")
 
-        sub_rect1 = sub_surface1.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 30))
-        sub_rect2 = sub_surface2.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 60))
-        sub_rect3 = sub_surface3.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 90))
-        sub_rect4 = sub_surface4.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 120))
-        sub_rect5 = sub_surface5.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 150))
+        sub_rect1 = sub_surface1.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 60))
+        sub_rect2 = sub_surface2.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 100))
+        sub_rect3 = sub_surface3.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 140))
+        sub_rect4 = sub_surface4.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 180))
+        sub_rect5 = sub_surface5.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 220))
 
         self.screen.blit(sub_surface1, sub_rect1)
         self.screen.blit(sub_surface2, sub_rect2)
