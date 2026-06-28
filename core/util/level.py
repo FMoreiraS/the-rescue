@@ -60,10 +60,10 @@ class Level:
             '''
             enemy.position.x += enemy.direction.x * enemy.speed * delta_time
             enemy.rect.x = round(enemy.position.x)
-            self.handle_wall_collisions(enemy)
+            self.handle_collisions(enemy)
             enemy.position.y += enemy.direction.y * enemy.speed * delta_time
             enemy.rect.y = round(enemy.position.y)
-            self.handle_wall_collisions(enemy)
+            self.handle_collisions(enemy)
 
             # Player's attack direction and collision with enemies
             if player.atk_duration > 0:
@@ -83,6 +83,9 @@ class Level:
 
             # Logic to push enemies when the player uses the shield
             if player.is_defending:
+                if getattr(enemy, 'is_swinging', False) and enemy.atk_rect:
+                    if enemy.atk_rect.colliderect(self.player.shield_rect):
+                        self._push_character(self.player, enemy, 30)
                 if enemy.rect.colliderect(player.shield_rect):
                     print("Enemy attack defended!")
                     self._push_character(player, enemy, 30)
