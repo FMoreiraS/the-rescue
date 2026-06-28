@@ -110,7 +110,8 @@ class Game:
 
     # Function to put all the images on the screen
     def _render(self):
-        self.screen.fill("ivory")
+        # self.screen.fill("ivory")
+        self.screen.fill(consts.FLOOR_COLOR)
         self.level.draw(self.screen)
         self.player.draw(self.screen)
 
@@ -126,7 +127,7 @@ class Game:
         elif self.state in ('INTRO', 'OUTRO') and self.active_cutscene:
             self.active_cutscene.draw(self.screen, self.win_size)
 
-        # Player's sword or shield, if actives
+        # Player's sword or shield, if active
         if self.state == 'PLAYING':
             if self.player.atk_duration > 0:
                 pygame.draw.rect(self.screen, "black", self.player.atk_rect)
@@ -137,7 +138,7 @@ class Game:
         if self.state == "GAME_OVER":
             self._render_game_over_screen()
         elif self.state == "VICTORY":
-            self._render_victory_screen()
+            self._render_final_screen()
 
         pygame.display.flip()
 
