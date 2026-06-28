@@ -11,7 +11,7 @@ class Enemy(Character):
         self.speed = 70
         self.damage = 1
         self.is_chasing = False
-        self.detection_radius = 200  # distance in pixels
+        # self.detection_radius = 200  # distance in pixels
         self.direction = pygame.Vector2(0, 0)
 
     def update(self, player, delta_time):
@@ -24,12 +24,12 @@ class Enemy(Character):
         enemy_center = pygame.Vector2(self.rect.center)  # or with centerx and centery
 
         # Definition of "idle" and "chase" states for enemies
-        if not self.is_chasing:
-            distance_to_player = enemy_center.distance_to(player_center)
-            if distance_to_player <= self.detection_radius:
-                self.is_chasing = True
-                print("Soldier alarmed!")
-                self.image.fill("green")
+        # if not self.is_chasing:
+        #     distance_to_player = enemy_center.distance_to(player_center)
+        #     if distance_to_player <= self.detection_radius:
+        #         self.is_chasing = True
+        #         print("Soldier alarmed!")
+        #         self.image.fill("green")
 
         if self.is_chasing:
             direction_vector = player_center - enemy_center
