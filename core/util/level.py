@@ -227,3 +227,83 @@ class Level:
         # Living enemies are drawn after, overlapping the defeated enemies
         for enemy in self.active_enemies:
             enemy.draw(screen)
+
+    # Auxiliary method to change soldiers' state to "chase" only when player is
+    # in the same room they are inside
+    def alert_enemies(self, player):
+        if len(self.active_enemies) <= 0: return
+
+        walls: list[pygame.Rect] = self.walls
+        rooms = []
+        room_player_collided_with = None
+        if self.level_number == 1:
+            room1_rect = pygame.Rect(
+                walls[1].right,
+                walls[2].bottom,
+                walls[3].left - walls[1].right,
+                walls[0].top - walls[2].bottom
+            )
+            room2_rect = pygame.Rect(
+                walls[3].right,
+                walls[9].bottom,
+                walls[10].left - walls[3].right,
+                walls[4].top - walls[9].bottom
+            )
+            room3_rect = pygame.Rect(
+                walls[6].right,
+                walls[11].bottom,
+                walls[8].left - walls[6].right,
+                walls[7].top - walls[11].bottom
+            )
+            corridor1_rect = pygame.Rect(
+                walls[3].left,
+                walls[4].bottom,
+                walls[5].left - walls[4].left,
+                walls[0].top - walls[4].bottom
+            )
+            corridor2_rect = pygame.Rect(
+                walls[7].left,
+                walls[7].bottom,
+                walls[7].right - walls[6].right,
+                walls[4].top - walls[7].bottom
+            )
+            corridor3_rect = pygame.Rect(
+                walls[8].left,
+                walls[11].bottom,
+                walls[10].right - walls[9].left,
+                walls[9].top - walls[11].bottom
+            )
+
+            rooms.append(room1_rect)
+            rooms.append(corridor1_rect)
+            rooms.append(room2_rect)
+            rooms.append(corridor2_rect)
+            rooms.append(room3_rect)
+            rooms.append(corridor3_rect)
+
+        else:
+            throne_room_rect = pygame.Rect(
+                walls[1].right,
+                walls[0].bottom,
+                walls[4].left - walls[1].right,
+                walls[3].top - walls[0].bottom
+            )
+            corridor4_rect = pygame.Rect(
+                walls[4].right,
+                walls[0].bottom,
+                walls[2].left - walls[4].right,
+                walls[3].top - walls[0].bottom
+            )
+
+            rooms.append(throne_room_rect)
+            rooms.append(corridor4_rect)
+
+        for room in rooms:
+            if self.player.rect.colliderect(room):
+                room_player_collided_with = room
+                break
+        for enemy in self.active_enemies.sprites():
+            if room_player_collided_with and enemy.rect.colliderect(room_player_collided_with):
+                enemy.is_chasing = True
+                enemy.image.fill('green')
+
