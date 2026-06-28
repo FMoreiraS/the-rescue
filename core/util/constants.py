@@ -23,8 +23,8 @@ WHITE = (255, 255, 255)
 PLAYER_MAX_HP = 8
 PLAYER_SPEED = 150  # DEFAULT 150
 # PLAYER_SPEED = 900  # test
-PLAYER_ATK_DAMAGE = 1
-# PLAYER_ATK_DAMAGE = 10  # test
+# PLAYER_ATK_DAMAGE = 1
+PLAYER_ATK_DAMAGE = 10  # test
 PLAYER_ATK_DURATION = 0.2  # seconds
 ATK_WIDTH = 10
 ATK_HEIGHT = 10
@@ -67,52 +67,51 @@ LV2_WALLS = [
 STAIRCASE_SIZE = [0.5 * CELL_SIZE, 0.5 * CELL_SIZE]
 
 # Enemies
+# To guarantee the enemies would be always new objects (and do not be reused,
+# losing original positions), only their attributes are stored.
+
 LV1_ENEMIES = [
     # ROOM 1
         # Row 1
-    Enemy(CELL_SIZE * 2.25, CELL_SIZE * 5.25, 2),
-    Enemy(CELL_SIZE * 4.75, CELL_SIZE * 5.25, 2),
-    Enemy(CELL_SIZE * 5.25, CELL_SIZE * 5.25, 2),
-    Enemy(CELL_SIZE * 8, CELL_SIZE * 5.25, 2),
+    [CELL_SIZE * 2.25, CELL_SIZE * 5.25, 2],
+    [CELL_SIZE * 4.75, CELL_SIZE * 5.25, 2],
+    [CELL_SIZE * 5.25, CELL_SIZE * 5.25, 2],
+    [CELL_SIZE * 8, CELL_SIZE * 5.25, 2],
         # Row 2
-    Enemy(CELL_SIZE * 2.25, CELL_SIZE * 7, 2),
-    Enemy(CELL_SIZE * 8, CELL_SIZE * 7.5, 2),
+    [CELL_SIZE * 2.25, CELL_SIZE * 7, 2],
+    [CELL_SIZE * 8, CELL_SIZE * 7.5, 2],
     # CORRIDOR 1
-    Enemy(CELL_SIZE * 11, CELL_SIZE * 8.15, 2),
+    [CELL_SIZE * 11, CELL_SIZE * 8.15, 2],
     # ROOM 2
         # Row TOP
-    Enemy(CELL_SIZE * 11, CELL_SIZE * 1.7, 3),
-    Enemy(CELL_SIZE * 13.9, CELL_SIZE * 1.7, 3),
+    [CELL_SIZE * 11, CELL_SIZE * 1.7, 3],
+    [CELL_SIZE * 13.9, CELL_SIZE * 1.7, 3],
         # Row MEDIUM 1
-    Enemy(CELL_SIZE * 9.7, CELL_SIZE * 3.2, 3),
-    Enemy(CELL_SIZE * 15, CELL_SIZE * 3.2, 3),
+    [CELL_SIZE * 9.7, CELL_SIZE * 3.2, 3],
+    [CELL_SIZE * 15, CELL_SIZE * 3.2, 3],
         # Row MEDIUM 2
-    Enemy(CELL_SIZE * 9.7, CELL_SIZE * 5.7, 3),
-    Enemy(CELL_SIZE * 15, CELL_SIZE * 5.7, 3),
+    [CELL_SIZE * 9.7, CELL_SIZE * 5.7, 3],
+    [CELL_SIZE * 15, CELL_SIZE * 5.7, 3],
         # Row BOTTOM
-    # Enemy(cell_size * 11, cell_size * 7.2, 4),
-    Enemy(CELL_SIZE * 13, CELL_SIZE * 7.2, 3),
-    Enemy(CELL_SIZE * 14.25, CELL_SIZE * 7.2, 3),
+    [CELL_SIZE * 13, CELL_SIZE * 7.2, 3],
+    [CELL_SIZE * 14.25, CELL_SIZE * 7.2, 3],
     # CORRIDOR 2
-    Enemy(CELL_SIZE * 3.5, CELL_SIZE * 4.15, 3),
-    Enemy(CELL_SIZE * 6.5, CELL_SIZE * 4.15, 3),
+    [CELL_SIZE * 3.5, CELL_SIZE * 4.15, 3],
+    [CELL_SIZE * 6.5, CELL_SIZE * 4.15, 3],
     # ROOM 3
         # Row TOP
-    # Enemy(cell_size * 1.1, cell_size * 0.75, 4),
-    Enemy(CELL_SIZE * 4.2, CELL_SIZE * 0.75, 4),
-    Enemy(CELL_SIZE * 4.8, CELL_SIZE * 0.75, 4),
-    Enemy(CELL_SIZE * 8, CELL_SIZE * 0.6, 4),
+    [CELL_SIZE * 4.2, CELL_SIZE * 0.75, 4],
+    [CELL_SIZE * 4.8, CELL_SIZE * 0.75, 4],
+    [CELL_SIZE * 8, CELL_SIZE * 0.6, 4],
         # Row MEDIUM
-    # Enemy(cell_size * 1.1, cell_size * 1.9, 4),
-    Enemy(CELL_SIZE * 1.1, CELL_SIZE * 1.8, 4),
+    [CELL_SIZE * 1.1, CELL_SIZE * 1.8, 4],
         # Row BOTTOM
-    Enemy(CELL_SIZE * 1.1, CELL_SIZE * 3.2, 4),
-    Enemy(CELL_SIZE * 4.8, CELL_SIZE * 3.1, 4),
+    [CELL_SIZE * 1.1, CELL_SIZE * 3.2, 4],
+    [CELL_SIZE * 4.8, CELL_SIZE * 3.1, 4],
     # CORRIDOR 3
-    Enemy(CELL_SIZE * 11, CELL_SIZE * 0.65, 4),
-    Enemy(CELL_SIZE * 14, CELL_SIZE * 0.65, 4),
+    [CELL_SIZE * 11, CELL_SIZE * 0.65, 4],
+    [CELL_SIZE * 14, CELL_SIZE * 0.65, 4],
 ]
-
 
 '''
 TEXTOS PARA CUTSCENES

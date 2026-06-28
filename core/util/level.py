@@ -26,11 +26,16 @@ class Level:
         # Definition of the walls for levels
         cell_size = consts.CELL_SIZE
         staircase_size = [0.5 * cell_size, 0.5 * cell_size]
+        self.active_enemies.empty()
+        self.defeated_enemies.empty()
+
         if self.level_number == 1:
             self.walls = consts.LV1_WALLS
             self.staircase_rect = pygame.Rect(15.5 * cell_size, 0.5 * cell_size, staircase_size[0], staircase_size[1])
             # self.active_enemies.add(Enemy(80 * 2.5, 80 * 5.5, 2))
-            self.active_enemies.add(consts.LV1_ENEMIES)
+            # self.active_enemies.add(consts.LV1_ENEMIES.copy())
+            for x, y, hp in consts.LV1_ENEMIES:
+                self.active_enemies.add(Enemy(x, y, hp))
             # self.active_enemies.add(Boss(80 * 2.5, 80 * 5.5))
         else:
             self.walls = consts.LV2_WALLS
