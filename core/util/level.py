@@ -45,7 +45,7 @@ class Level:
 
             self.active_enemies.add(Enemy(cell_size * 14.55, cell_size * 7.2, 6))
             # self.active_enemies.add(Enemy(consts.WIN_WIDTH/2 - 30, 200, 4))
-            self.active_enemies.add(Boss(cell_size * 6, cell_size * 2))
+            self.active_enemies.add(Boss(cell_size * 7.5, cell_size * 2))
 
     def update(self, delta_time):
         player = self.player

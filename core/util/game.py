@@ -25,7 +25,7 @@ class Game:
 
         # Player
         self.player = Player(consts.START_POINT_LV1.x, consts.START_POINT_LV1.y)
-        # self.player.position = consts.START_POINT_LV2
+        # self.player = Player(consts.START_POINT_LV2.x, consts.START_POINT_LV2.y)  # test
         self.player.rect.topleft = self.player.position.x, self.player.position.y
 
         # Game flow core
@@ -121,7 +121,7 @@ class Game:
                     self.player.position = consts.START_POINT_LV2
                     self.player.rect.topleft = self.player.position
                 else:
-                    # self.state = 'OUTRO'
+                    pygame.mixer.fadeout(2)
                     self.fade_mode = 'OUT'
                     self.fade_target_state = 'OUTRO'
                     self.fade_speed = 255 / 2
