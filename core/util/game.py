@@ -175,14 +175,20 @@ class Game:
         self.screen.blit(overlay, (0, 0))
 
         # Render "GAME OVER" text
-        text_surface = self.font.render("GAME OVER", True, "red")
+        # text_surface = self.font.render("GAME OVER", True, "red")
+        text_surface = self.font.render("FIM DE JOGO", True, "red")
         text_rect = text_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 - 30))
         self.screen.blit(text_surface, text_rect)
 
         # Render "Press R to Restart" subtext
-        sub_surface = self.subfont.render("Press 'R' to Restart", True, "white")
-        sub_rect = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 30))
+        # sub_surface = self.subfont.render("Press 'R' to Restart", True, "white")
+        sub_surface = self.subfont.render("Pressione R para recomeçar", True, "white")
+        sub_rect = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 40))
         self.screen.blit(sub_surface, sub_rect)
+
+        sub_surface2 = self.subfont.render("Pressione Q para retornar ao menu", True, "white")
+        sub_rect2 = sub_surface.get_rect(center=(self.win_size[0] / 2, self.win_size[1] / 2 + 80))
+        self.screen.blit(sub_surface2, sub_rect2)
 
     def _render_final_screen(self):
         overlay = pygame.Surface((self.win_size[0], self.win_size[1]), pygame.SRCALPHA)
