@@ -80,7 +80,7 @@ class Game:
             # Waits player press space to start the game
             if self.state == "WAITING" and event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_SPACE and self.fade_mode is None:
-                    # self.state = ('INTRO')
+                    pygame.mixer.music.fadeout(2000)
                     self.fade_mode = 'OUT'
                     self.fade_target_state = 'INTRO'
                     self.active_cutscene = Cutscene(self.intro_text, 'PLAYING')
@@ -121,7 +121,7 @@ class Game:
                     self.player.position = consts.START_POINT_LV2
                     self.player.rect.topleft = self.player.position
                 else:
-                    pygame.mixer.fadeout(2)
+                    pygame.mixer.music.fadeout(2000)
                     self.fade_mode = 'OUT'
                     self.fade_target_state = 'OUTRO'
                     self.fade_speed = 255 / 2
