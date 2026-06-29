@@ -79,11 +79,11 @@ class Level:
 
                 if sword_rect.colliderect(enemy.rect):
                     if getattr(enemy, 'is_defending', False):
-                        print("The boss blocked player's strike!")
+                        # print("The boss blocked player's strike!")
                         self._push_character(player, enemy, 10)
                     else:
-                        print("Direct hit on the enemy!")
-                        print(f'Enemy HP: {enemy.hp}')
+                        # print("Direct hit on the enemy!")
+                        # print(f'Enemy HP: {enemy.hp}')
                         enemy.hp -= player.atk_damage
 
                     # Pushes enemy after hit
@@ -95,7 +95,7 @@ class Level:
                     if enemy.atk_rect.colliderect(self.player.shield_rect):
                         self._push_character(self.player, enemy, 30)
                 if enemy.rect.colliderect(player.shield_rect):
-                    print("Enemy attack defended!")
+                    # print("Enemy attack defended!")
                     self._push_character(player, enemy, 30)
 
             # Logic to push the player when hit by enemies, respecting player's invincibility
@@ -110,7 +110,7 @@ class Level:
                         continue
 
                     player.hp -= enemy.damage
-                    print(f"Player was hit! Current health: {player.hp}")
+                    # print(f"Player was hit! Current health: {player.hp}")
                     player.hurt_timer = player.invincibility_duration
                     self._push_character(enemy, player, 20)
 

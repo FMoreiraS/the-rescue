@@ -107,14 +107,14 @@ class Game:
             self.level.update(delta_time)
 
             if self.player.hp <= 0:
-                print('Player died')
+                # print('Player died')
                 self.state = 'GAME_OVER'
 
             total_levels = 2
             if self.level.check_level_completion_trigger():
                 if self.current_level_index < total_levels:
                     self.current_level_index += 1
-                    print(f"Player is advancing to floor {self.current_level_index}")
+                    # print(f"Player is advancing to floor {self.current_level_index}")
                     # Level is re-instantiated to bring a new floor layout.
                     self.level = Level(self.current_level_index, self.player)
                     # Player's position must be updated for the next floor
@@ -126,7 +126,7 @@ class Game:
                     self.fade_target_state = 'OUTRO'
                     self.fade_speed = 255 / 2
                     self.active_cutscene = Cutscene(self.outro_text, 'VICTORY')
-                    print("Victory! Starting final cutscene.")
+                    # print("Victory! Starting final cutscene.")
 
     # Function to put all the images on the screen
     def _render(self):
