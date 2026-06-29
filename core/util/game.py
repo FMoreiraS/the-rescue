@@ -33,8 +33,8 @@ class Game:
         # self.current_level_index = 2 # test
         self.level = Level(self.current_level_index, self.player)
         self.running = True
-        # self.state = 'WAITING'  # Default
-        self.state = 'PLAYING'  # Test
+        self.state = 'WAITING'  # Default
+        # self.state = 'PLAYING'  # Test
 
         self.hud = Hud('././assets/health_bar.png', 1, 9)
         self.active_cutscene = None
