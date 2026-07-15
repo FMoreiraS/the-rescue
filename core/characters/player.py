@@ -20,11 +20,9 @@ class Player(Character):
         self.invincibility_duration = consts.INVINCIBILITY_DURATION
         self.hurt_timer = 0
 
-    """
-    Defines player's movement and attack logic.
-    Player moves with "w" (up), "s" (down), "a" (left), "d" (right),
-    attacks with left mouse click, and defends with right mouse click.
-    """
+    # Defines player's movement and attack logic.
+    # Player moves with "w" (up), "s" (down), "a" (left), "d" (right),
+    # attacks with left mouse click, and defends with right mouse click.
     def handle_inputs(self, keys, mouse_click, mouse_position, delta_time):
         # Resetting the shield state at the start of every frame prevents the
         # player stuck in defense after the first right click

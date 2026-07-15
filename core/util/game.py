@@ -24,7 +24,7 @@ class Game:
         self.subfont = pygame.font.SysFont("Arial", 24)
 
         # Player
-        self.player = Player(consts.START_POINT_LV1.x, consts.START_POINT_LV1.y)
+        self.player = Player(consts.START_POINT_LV1[0], consts.START_POINT_LV1[1])
         # self.player = Player(consts.START_POINT_LV2.x, consts.START_POINT_LV2.y)  # test
         self.player.rect.topleft = self.player.position.x, self.player.position.y
 
@@ -33,8 +33,8 @@ class Game:
         # self.current_level_index = 2 # test
         self.level = Level(self.current_level_index, self.player)
         self.running = True
-        self.state = 'WAITING'  # Default
-        # self.state = 'PLAYING'  # Test
+        # self.state = 'WAITING'  # Default
+        self.state = 'PLAYING'  # Test
 
         self.hud = Hud('././assets/health_bar.png', 1, 9)
         self.active_cutscene = None
@@ -67,7 +67,7 @@ class Game:
 
     def reset_game(self):
         # Define player as global in the game
-        self.player = Player(consts.START_POINT_LV1.x, consts.START_POINT_LV1.y)
+        self.player = Player(consts.START_POINT_LV1[0], consts.START_POINT_LV1[1])
         self.current_level_index = 1
         self.level = Level(self.current_level_index, self.player)
         self.state = 'PLAYING'
@@ -96,10 +96,11 @@ class Game:
             # Check for input when the game is over
             if ((self.state == "GAME_OVER" or self.state == "VICTORY")
                     and event.type == pygame.KEYDOWN):
+                if event.key == pygame.K_q:
+                    self.state = 'WAITING'
+                    self.reset_game()
                 if event.key == pygame.K_r:
                     self.reset_game()
-                elif event.key == pygame.K_q:
-                    self.state = 'WAITING'
 
     def _update(self, delta_time):
         if self.state == 'PLAYING':
@@ -118,7 +119,7 @@ class Game:
                     # Level is re-instantiated to bring a new floor layout.
                     self.level = Level(self.current_level_index, self.player)
                     # Player's position must be updated for the next floor
-                    self.player.position = consts.START_POINT_LV2
+                    self.player.position = pygame.Vector2(consts.START_POINT_LV2[0], consts.START_POINT_LV2[1])
                     self.player.rect.topleft = self.player.position
                 else:
                     pygame.mixer.music.fadeout(2000)
