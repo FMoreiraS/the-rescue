@@ -33,27 +33,47 @@ class Player(Character):
         if keys[pygame.K_w]:
             if self.position.y > 0.0:
                 # print("move up")
-                print('player position:', self.position.xy)
+                # print('player position:', self.position.xy)  # For debug
                 self.position.y -= self.speed * delta_time
                 self.rect.y = round(self.position.y)
         if keys[pygame.K_s]:
             if self.position.y < consts.WIN_HEIGHT - self.image.get_height():
                 # print("move down")
-                print('player position:', self.position.xy)
+                # print('player position:', self.position.xy)
                 self.position.y += self.speed * delta_time
                 self.rect.y = round(self.position.y)
         if keys[pygame.K_a]:
             if self.position.x > 0.0:
                 # print("move left")
-                print('player position:', self.position.xy)
+                # print('player position:', self.position.xy)
                 self.position.x -= self.speed * delta_time
                 self.rect.x = round(self.position.x)
         if keys[pygame.K_d]:
             if self.position.x < consts.WIN_WIDTH - self.image.get_width():
                 # print("move right")
-                print('player position:', self.position.xy)
+                # print('player position:', self.position.xy)
                 self.position.x += self.speed * delta_time
                 self.rect.x = round(self.position.x)
+        # To avoid extra speed when moving obliquely, speed must be reduced by half
+        if keys[pygame.K_d and pygame.K_s]:
+            if (self.position.x < consts.WIN_WIDTH - self.image.get_width()
+                    and self.position.y < consts.WIN_HEIGHT - self.image.get_height()):
+                self.position.x += self.speed / 2 * delta_time
+                self.position.y += self.speed / 2 * delta_time
+        if keys[pygame.K_d and pygame.K_w]:
+            if (self.position.x < consts.WIN_WIDTH - self.image.get_width()
+                    and self.position.y > 0):
+                self.position.x += self.speed / 2 * delta_time
+                self.position.y -= self.speed / 2 * delta_time
+        if keys[pygame.K_a and pygame.K_s]:
+            if (self.position.x > 0
+                    and self.position.y < consts.WIN_HEIGHT - self.image.get_height()):
+                self.position.x -= self.speed / 2 * delta_time
+                self.position.y += self.speed / 2 * delta_time
+        if keys[pygame.K_a and pygame.K_w]:
+            if self.position.x > 0 and self.position.y > 0:
+                self.position.x -= self.speed/2 * delta_time
+                self.position.y -= self.speed/2 * delta_time
 
         # Player's aim based in mouse position in relation to the player
         player_center = self.get_center()
